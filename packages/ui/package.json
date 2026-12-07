@@ -7,8 +7,17 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "type-check": "tsc -b"
   },
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/styles/tokens.css",
+    "./styles.css": "./src/styles/components.css"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
