@@ -1,0 +1,128 @@
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --fh-color-bg-canvas: #100d1f;
+  --fh-color-bg-subtle: #171229;
+  --fh-color-bg-surface: rgba(37, 29, 58, 0.82);
+  --fh-color-bg-surface-hover: rgba(51, 39, 78, 0.92);
+  --fh-color-bg-elevated: rgba(45, 34, 69, 0.96);
+  --fh-color-bg-overlay: rgba(8, 6, 18, 0.72);
+  --fh-color-bg-disabled: rgba(74, 63, 94, 0.4);
+
+  --fh-color-text-primary: #f9f6ff;
+  --fh-color-text-secondary: #ddd5ee;
+  --fh-color-text-muted: #a79dbd;
+  --fh-color-text-disabled: #776d8a;
+  --fh-color-text-inverse: #1d142d;
+
+  --fh-color-accent-50: #f8f2ff;
+  --fh-color-accent-100: #ecddff;
+  --fh-color-accent-200: #d7b8ff;
+  --fh-color-accent-300: #c28fff;
+  --fh-color-accent-400: #ac6cff;
+  --fh-color-accent-500: #9348f4;
+  --fh-color-accent-600: #7935d5;
+  --fh-color-accent-700: #5e2aa5;
+  --fh-color-accent-800: #452274;
+  --fh-color-accent-900: #301b4e;
+  --fh-color-peach: #ffba91;
+  --fh-color-pink: #ff9fbd;
+
+  --fh-color-border-subtle: rgba(213, 192, 242, 0.16);
+  --fh-color-border-default: rgba(213, 192, 242, 0.28);
+  --fh-color-border-strong: rgba(226, 207, 255, 0.48);
+  --fh-color-focus: #d7b8ff;
+
+  --fh-color-success: #69dda0;
+  --fh-color-warning: #ffc673;
+  --fh-color-danger: #ff7d9d;
+  --fh-color-info: #9ab8ff;
+
+  --fh-gradient-accent: linear-gradient(110deg, #ffc39c 0%, #d89cff 52%, #9a5cff 100%);
+  --fh-gradient-accent-soft: linear-gradient(135deg, rgba(255, 186, 145, 0.2), rgba(147, 72, 244, 0.28));
+  --fh-gradient-surface: linear-gradient(145deg, rgba(61, 43, 91, 0.92), rgba(26, 21, 44, 0.94));
+
+  --fh-shadow-sm: 0 6px 20px rgba(5, 3, 14, 0.24);
+  --fh-shadow-md: 0 16px 40px rgba(5, 3, 14, 0.34);
+  --fh-shadow-lg: 0 26px 70px rgba(5, 3, 14, 0.48);
+  --fh-shadow-accent: 0 12px 30px rgba(147, 72, 244, 0.3);
+
+  --fh-font-sans: Inter, Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --fh-font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+  --fh-font-size-xs: 0.75rem;
+  --fh-font-size-sm: 0.875rem;
+  --fh-font-size-md: 1rem;
+  --fh-font-size-lg: 1.125rem;
+  --fh-font-size-xl: 1.375rem;
+  --fh-font-size-2xl: clamp(1.75rem, 3vw, 2.25rem);
+  --fh-font-size-3xl: clamp(2.4rem, 5vw, 4rem);
+
+  --fh-line-height-tight: 1.12;
+  --fh-line-height-heading: 1.24;
+  --fh-line-height-body: 1.55;
+
+  --fh-space-1: 0.25rem;
+  --fh-space-2: 0.5rem;
+  --fh-space-3: 0.75rem;
+  --fh-space-4: 1rem;
+  --fh-space-5: 1.25rem;
+  --fh-space-6: 1.5rem;
+  --fh-space-8: 2rem;
+  --fh-space-10: 2.5rem;
+  --fh-space-12: 3rem;
+  --fh-space-16: 4rem;
+
+  --fh-radius-sm: 0.625rem;
+  --fh-radius-md: 0.875rem;
+  --fh-radius-lg: 1.25rem;
+  --fh-radius-xl: 1.75rem;
+  --fh-radius-pill: 999px;
+
+  --fh-duration-fast: 140ms;
+  --fh-duration-normal: 220ms;
+  --fh-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --fh-control-height-sm: 2.25rem;
+  --fh-control-height-md: 2.75rem;
+  --fh-control-height-lg: 3.25rem;
+  --fh-content-sm: 40rem;
+  --fh-content-md: 60rem;
+  --fh-content-lg: 78rem;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --fh-color-bg-canvas: #f6f1fb;
+  --fh-color-bg-subtle: #eee6f6;
+  --fh-color-bg-surface: rgba(255, 255, 255, 0.84);
+  --fh-color-bg-surface-hover: rgba(255, 255, 255, 0.98);
+  --fh-color-bg-elevated: rgba(255, 255, 255, 0.98);
+  --fh-color-bg-overlay: rgba(28, 17, 43, 0.48);
+  --fh-color-bg-disabled: rgba(88, 75, 110, 0.12);
+
+  --fh-color-text-primary: #21172e;
+  --fh-color-text-secondary: #4a3e59;
+  --fh-color-text-muted: #766b84;
+  --fh-color-text-disabled: #a69dad;
+  --fh-color-text-inverse: #ffffff;
+
+  --fh-color-border-subtle: rgba(69, 42, 99, 0.1);
+  --fh-color-border-default: rgba(69, 42, 99, 0.2);
+  --fh-color-border-strong: rgba(69, 42, 99, 0.36);
+  --fh-color-focus: #7935d5;
+
+  --fh-gradient-surface: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(245, 237, 252, 0.96));
+  --fh-shadow-sm: 0 6px 20px rgba(53, 30, 75, 0.08);
+  --fh-shadow-md: 0 16px 40px rgba(53, 30, 75, 0.12);
+  --fh-shadow-lg: 0 26px 70px rgba(53, 30, 75, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fh-duration-fast: 0ms;
+    --fh-duration-normal: 0ms;
+  }
+}
