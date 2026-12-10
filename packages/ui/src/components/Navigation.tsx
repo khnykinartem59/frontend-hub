@@ -1,11 +1,11 @@
+import { classNames } from '../lib/classNames';
+
 import type {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
   HTMLAttributes,
   ReactNode,
 } from 'react';
-
-import { classNames } from '../lib/classNames';
 
 export interface NavItemProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   active?: boolean;

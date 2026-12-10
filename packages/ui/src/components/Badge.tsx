@@ -1,6 +1,6 @@
-import type { HTMLAttributes, ReactNode } from 'react';
-
 import { classNames } from '../lib/classNames';
+
+import type { HTMLAttributes, ReactNode } from 'react';
 
 export type BadgeTone =
   | 'neutral'

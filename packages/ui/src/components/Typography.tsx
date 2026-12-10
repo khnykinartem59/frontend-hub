@@ -1,11 +1,11 @@
+import { classNames } from '../lib/classNames';
+
 import type {
   HTMLAttributes,
   ReactNode,
   ElementType,
   ComponentPropsWithoutRef,
 } from 'react';
-
-import { classNames } from '../lib/classNames';
 
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 export type HeadingSize = 'display' | 'h1' | 'h2' | 'h3';

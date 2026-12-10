@@ -1,6 +1,6 @@
-import type { HTMLAttributes } from 'react';
-
 import { classNames } from '../lib/classNames';
+
+import type { HTMLAttributes } from 'react';
 
 export interface ContainerProps extends HTMLAttributes<HTMLDivElement> {
   size?: 'sm' | 'md' | 'lg' | 'full';
