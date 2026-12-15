@@ -35,8 +35,16 @@ export {
   type SegmentedControlProps,
   type SegmentProps,
 } from './components/Navigation';
-export { Select, type SelectOption, type SelectProps } from './components/Select';
-export { Spinner, type SpinnerProps, type SpinnerSize } from './components/Spinner';
+export {
+  Select,
+  type SelectOption,
+  type SelectProps,
+} from './components/Select';
+export {
+  Spinner,
+  type SpinnerProps,
+  type SpinnerSize,
+} from './components/Spinner';
 export {
   Heading,
   Text,

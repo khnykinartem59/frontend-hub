@@ -39,16 +39,30 @@
   --fh-color-danger: #ff7d9d;
   --fh-color-info: #9ab8ff;
 
-  --fh-gradient-accent: linear-gradient(110deg, #ffc39c 0%, #d89cff 52%, #9a5cff 100%);
-  --fh-gradient-accent-soft: linear-gradient(135deg, rgba(255, 186, 145, 0.2), rgba(147, 72, 244, 0.28));
-  --fh-gradient-surface: linear-gradient(145deg, rgba(61, 43, 91, 0.92), rgba(26, 21, 44, 0.94));
+  --fh-gradient-accent: linear-gradient(
+    110deg,
+    #ffc39c 0%,
+    #d89cff 52%,
+    #9a5cff 100%
+  );
+  --fh-gradient-accent-soft: linear-gradient(
+    135deg,
+    rgba(255, 186, 145, 0.2),
+    rgba(147, 72, 244, 0.28)
+  );
+  --fh-gradient-surface: linear-gradient(
+    145deg,
+    rgba(61, 43, 91, 0.92),
+    rgba(26, 21, 44, 0.94)
+  );
 
   --fh-shadow-sm: 0 6px 20px rgba(5, 3, 14, 0.24);
   --fh-shadow-md: 0 16px 40px rgba(5, 3, 14, 0.34);
   --fh-shadow-lg: 0 26px 70px rgba(5, 3, 14, 0.48);
   --fh-shadow-accent: 0 12px 30px rgba(147, 72, 244, 0.3);
 
-  --fh-font-sans: Inter, Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --fh-font-sans:
+    Inter, Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --fh-font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
 
   --fh-font-size-xs: 0.75rem;
@@ -114,7 +128,11 @@
   --fh-color-border-strong: rgba(69, 42, 99, 0.36);
   --fh-color-focus: #7935d5;
 
-  --fh-gradient-surface: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(245, 237, 252, 0.96));
+  --fh-gradient-surface: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(245, 237, 252, 0.96)
+  );
   --fh-shadow-sm: 0 6px 20px rgba(53, 30, 75, 0.08);
   --fh-shadow-md: 0 16px 40px rgba(53, 30, 75, 0.12);
   --fh-shadow-lg: 0 26px 70px rgba(53, 30, 75, 0.18);

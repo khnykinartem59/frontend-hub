@@ -22,7 +22,11 @@ export function NavItem({
   return (
     <a
       aria-current={active ? 'page' : undefined}
-      className={classNames('fh-nav-item', active && 'fh-nav-item--active', className)}
+      className={classNames(
+        'fh-nav-item',
+        active && 'fh-nav-item--active',
+        className,
+      )}
       {...props}
     >
       {icon && <span className="fh-nav-item__icon">{icon}</span>}
@@ -45,7 +49,11 @@ export function Segment({
   return (
     <button
       aria-pressed={active}
-      className={classNames('fh-segment', active && 'fh-segment--active', className)}
+      className={classNames(
+        'fh-segment',
+        active && 'fh-segment--active',
+        className,
+      )}
       type={type}
       {...props}
     >
@@ -54,8 +62,7 @@ export function Segment({
   );
 }
 
-export interface SegmentedControlProps
-  extends HTMLAttributes<HTMLDivElement> {
+export interface SegmentedControlProps extends HTMLAttributes<HTMLDivElement> {
   label: string;
 }
 

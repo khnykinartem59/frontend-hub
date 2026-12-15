@@ -55,7 +55,10 @@ export default function ProjectsPage() {
       {filteredProjects.length === 0 ? (
         <EmptyState
           action={
-            <Button onClick={() => setActiveFilter(allFilter)} variant="secondary">
+            <Button
+              onClick={() => setActiveFilter(allFilter)}
+              variant="secondary"
+            >
               Сбросить фильтр
             </Button>
           }

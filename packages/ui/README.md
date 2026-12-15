@@ -46,21 +46,21 @@ export function App() {
 
 ## Компоненты
 
-| Компонент | Назначение | Основные параметры |
-| --- | --- | --- |
-| `Button` | Основные действия | `variant`, `size`, `loading`, `fullWidth`, `startIcon`, `endIcon` |
-| `Input` | Текстовое поле | `label`, `hint`, `error`, `leadingIcon`, `trailingAction` |
-| `Select` | Выбор значения | `label`, `options`, `placeholder`, `hint`, `error` |
-| `Checkbox` | Логический выбор | `label`, `description`, стандартные input props |
-| `Card` | Контентная поверхность | `variant`, `padding`, `interactive`, `selected` |
-| `Badge` | Статус или технология | `tone`, `dot` |
-| `Modal` | Модальный сценарий | `open`, `onClose`, `title`, `description`, `footer` |
-| `Spinner` | Состояние загрузки | `size`, `label` |
-| `Heading`, `Text` | Типографика | семантический уровень, размер, тон, насыщенность |
-| `NavItem` | Элемент навигации | `active`, `icon` |
-| `SegmentedControl`, `Segment` | Фильтры и вкладки | `label`, `active` |
-| `Container`, `Stack`, `Divider` | Компоновка | размер контейнера, направление, интервал, выравнивание |
-| `ThemeProvider`, `useTheme` | Тёмная, светлая и системная тема | `defaultTheme`, `storageKey` |
+| Компонент                       | Назначение                       | Основные параметры                                                |
+| ------------------------------- | -------------------------------- | ----------------------------------------------------------------- |
+| `Button`                        | Основные действия                | `variant`, `size`, `loading`, `fullWidth`, `startIcon`, `endIcon` |
+| `Input`                         | Текстовое поле                   | `label`, `hint`, `error`, `leadingIcon`, `trailingAction`         |
+| `Select`                        | Выбор значения                   | `label`, `options`, `placeholder`, `hint`, `error`                |
+| `Checkbox`                      | Логический выбор                 | `label`, `description`, стандартные input props                   |
+| `Card`                          | Контентная поверхность           | `variant`, `padding`, `interactive`, `selected`                   |
+| `Badge`                         | Статус или технология            | `tone`, `dot`                                                     |
+| `Modal`                         | Модальный сценарий               | `open`, `onClose`, `title`, `description`, `footer`               |
+| `Spinner`                       | Состояние загрузки               | `size`, `label`                                                   |
+| `Heading`, `Text`               | Типографика                      | семантический уровень, размер, тон, насыщенность                  |
+| `NavItem`                       | Элемент навигации                | `active`, `icon`                                                  |
+| `SegmentedControl`, `Segment`   | Фильтры и вкладки                | `label`, `active`                                                 |
+| `Container`, `Stack`, `Divider` | Компоновка                       | размер контейнера, направление, интервал, выравнивание            |
+| `ThemeProvider`, `useTheme`     | Тёмная, светлая и системная тема | `defaultTheme`, `storageKey`                                      |
 
 Все интерактивные компоненты поддерживают клавиатуру и видимый `focus-visible`. Поля связывают подписи, подсказки и ошибки через ARIA-атрибуты. Модальное окно использует нативный `dialog`, закрывается по `Escape` и клику по фону.
 

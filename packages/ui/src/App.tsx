@@ -79,11 +79,14 @@ function App() {
               Тёмная система с мягким сиянием
             </Heading>
             <Text className="showcase-hero__copy" size="lg" tone="secondary">
-              Общие токены и React-компоненты для Shell и четырёх проектных модулей.
+              Общие токены и React-компоненты для Shell и четырёх проектных
+              модулей.
             </Text>
           </div>
           <Button
-            onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
+            onClick={() =>
+              setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')
+            }
             variant="secondary"
           >
             {resolvedTheme === 'dark' ? 'Светлая тема' : 'Тёмная тема'}
@@ -91,7 +94,9 @@ function App() {
         </header>
 
         <nav aria-label="Разделы UI Kit" className="showcase-nav">
-          <NavItem active href="#foundation">Основа</NavItem>
+          <NavItem active href="#foundation">
+            Основа
+          </NavItem>
           <NavItem href="#actions">Действия</NavItem>
           <NavItem href="#forms">Формы</NavItem>
           <NavItem href="#surfaces">Поверхности</NavItem>
@@ -106,17 +111,29 @@ function App() {
               <div className="token-grid">
                 {colors.map(([name, value]) => (
                   <Card key={name} padding="sm">
-                    <div className="token-swatch" style={{ background: value }} />
-                    <Text size="sm" weight="semibold">{name}</Text>
-                    <Text size="xs" tone="muted">{value}</Text>
+                    <div
+                      className="token-swatch"
+                      style={{ background: value }}
+                    />
+                    <Text size="sm" weight="semibold">
+                      {name}
+                    </Text>
+                    <Text size="xs" tone="muted">
+                      {value}
+                    </Text>
                   </Card>
                 ))}
               </div>
               <Card className="type-specimen" padding="lg" variant="accent">
-                <Heading level={3} size="display">Frontend Hub</Heading>
-                <Heading level={4} size="h1">Лучшие студенческие проекты</Heading>
+                <Heading level={3} size="display">
+                  Frontend Hub
+                </Heading>
+                <Heading level={4} size="h1">
+                  Лучшие студенческие проекты
+                </Heading>
                 <Text size="lg" tone="secondary">
-                  Выразительные заголовки, спокойный основной текст и ясная иерархия.
+                  Выразительные заголовки, спокойный основной текст и ясная
+                  иерархия.
                 </Text>
                 <Text size="sm" tone="muted">
                   Inter / system sans · 12–64 px · line-height 1.12–1.55
@@ -144,9 +161,15 @@ function App() {
                 <Divider className="showcase-divider" />
                 <Stack direction="row" gap="sm" wrap>
                   <Badge tone="accent">React</Badge>
-                  <Badge dot tone="success">Онлайн</Badge>
-                  <Badge dot tone="warning">В разработке</Badge>
-                  <Badge dot tone="danger">Ошибка</Badge>
+                  <Badge dot tone="success">
+                    Онлайн
+                  </Badge>
+                  <Badge dot tone="warning">
+                    В разработке
+                  </Badge>
+                  <Badge dot tone="danger">
+                    Ошибка
+                  </Badge>
                   <Spinner label="Загружаем проекты" />
                 </Stack>
               </Card>
@@ -214,15 +237,22 @@ function App() {
                 <Card interactive padding="lg" variant="accent">
                   <CardHeader>
                     <Badge tone="accent">UI / UX</Badge>
-                    <Badge dot tone="success">Готово</Badge>
+                    <Badge dot tone="success">
+                      Готово
+                    </Badge>
                   </CardHeader>
                   <CardBody>
-                    <Heading level={3} size="h2">Portfolio</Heading>
+                    <Heading level={3} size="h2">
+                      Portfolio
+                    </Heading>
                     <Text size="sm" tone="secondary">
-                      Персональная страница разработчика с портфолио, навыками и контактами.
+                      Персональная страница разработчика с портфолио, навыками и
+                      контактами.
                     </Text>
                     <Stack direction="row" gap="sm" wrap>
-                      <Badge>React</Badge><Badge>TypeScript</Badge><Badge>Vite</Badge>
+                      <Badge>React</Badge>
+                      <Badge>TypeScript</Badge>
+                      <Badge>Vite</Badge>
                     </Stack>
                   </CardBody>
                   <CardFooter>
@@ -234,13 +264,19 @@ function App() {
                     <Badge tone="warning">В разработке</Badge>
                   </CardHeader>
                   <CardBody>
-                    <Heading level={3} size="h2">FinWise</Heading>
+                    <Heading level={3} size="h2">
+                      FinWise
+                    </Heading>
                     <Text size="sm" tone="secondary">
                       Умный трекер финансов с аналитикой и планированием.
                     </Text>
                   </CardBody>
                   <CardFooter>
-                    <Button fullWidth variant="secondary" onClick={() => setModalOpen(true)}>
+                    <Button
+                      fullWidth
+                      variant="secondary"
+                      onClick={() => setModalOpen(true)}
+                    >
                       Быстрый просмотр
                     </Button>
                   </CardFooter>
@@ -251,7 +287,9 @@ function App() {
         </div>
 
         <footer className="showcase-footer">
-          <Text size="sm" tone="muted">Frontend Hub UI · доступно всем workspace-модулям</Text>
+          <Text size="sm" tone="muted">
+            Frontend Hub UI · доступно всем workspace-модулям
+          </Text>
         </footer>
       </Container>
 
@@ -259,7 +297,9 @@ function App() {
         description="Пример диалога с нативным фокусом, Escape и закрытием по фону."
         footer={
           <>
-            <Button onClick={() => setModalOpen(false)} variant="ghost">Отмена</Button>
+            <Button onClick={() => setModalOpen(false)} variant="ghost">
+              Отмена
+            </Button>
             <Button onClick={() => setModalOpen(false)}>Продолжить</Button>
           </>
         }
@@ -269,7 +309,11 @@ function App() {
       >
         <Stack gap="md">
           <Input label="Название" placeholder="Новый проект" />
-          <Select defaultValue="finwise" label="Шаблон" options={projectOptions} />
+          <Select
+            defaultValue="finwise"
+            label="Шаблон"
+            options={projectOptions}
+          />
         </Stack>
       </Modal>
     </main>

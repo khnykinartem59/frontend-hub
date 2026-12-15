@@ -10,8 +10,10 @@ import { classNames } from '../lib/classNames';
 
 import { Button } from './Button';
 
-export interface ModalProps
-  extends Omit<DialogHTMLAttributes<HTMLDialogElement>, 'open' | 'title'> {
+export interface ModalProps extends Omit<
+  DialogHTMLAttributes<HTMLDialogElement>,
+  'open' | 'title'
+> {
   children: ReactNode;
   description?: ReactNode;
   footer?: ReactNode;
@@ -69,7 +71,12 @@ export function Modal({
               </p>
             )}
           </div>
-          <Button aria-label="Закрыть окно" onClick={onClose} size="sm" variant="ghost">
+          <Button
+            aria-label="Закрыть окно"
+            onClick={onClose}
+            size="sm"
+            variant="ghost"
+          >
             Закрыть
           </Button>
         </div>

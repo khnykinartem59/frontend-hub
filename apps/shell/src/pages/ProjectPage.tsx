@@ -1,13 +1,5 @@
 import { useParams } from 'react-router-dom';
-import {
-  Badge,
-  Card,
-  CardBody,
-  Divider,
-  Heading,
-  Stack,
-  Text,
-} from 'ui';
+import { Badge, Card, CardBody, Divider, Heading, Stack, Text } from 'ui';
 
 import { EmptyState } from '../components/EmptyState';
 import { ArrowUpRightIcon } from '../components/Icons';
@@ -38,10 +30,7 @@ export default function ProjectPage() {
     <div className="page">
       <PageHeader
         actions={
-          <LinkButton
-            endIcon={<ArrowUpRightIcon />}
-            to={project.appRoute}
-          >
+          <LinkButton endIcon={<ArrowUpRightIcon />} to={project.appRoute}>
             Открыть проект
           </LinkButton>
         }

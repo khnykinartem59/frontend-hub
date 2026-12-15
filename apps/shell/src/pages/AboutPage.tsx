@@ -1,22 +1,11 @@
-import {
-  Badge,
-  Card,
-  CardBody,
-  Heading,
-  Stack,
-  Text,
-} from 'ui';
+import { Badge, Card, CardBody, Heading, Stack, Text } from 'ui';
 
 import { LinkButton } from '../components/LinkButton';
 import { MemberCard } from '../components/MemberCard';
 import { PageHeader } from '../components/PageHeader';
 import { SectionHeading } from '../components/SectionHeading';
 import { members } from '../data/members';
-import {
-  packages,
-  platformPrinciples,
-  platformTech,
-} from '../data/site';
+import { packages, platformPrinciples, platformTech } from '../data/site';
 
 export default function AboutPage() {
   return (

@@ -2,12 +2,7 @@ import { classNames } from '../lib/classNames';
 
 import type { HTMLAttributes, ReactNode } from 'react';
 
-export type BadgeTone =
-  | 'neutral'
-  | 'accent'
-  | 'success'
-  | 'warning'
-  | 'danger';
+export type BadgeTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   children: ReactNode;

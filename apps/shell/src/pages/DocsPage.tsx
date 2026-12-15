@@ -2,12 +2,7 @@ import { Badge, Card, Divider, Text } from 'ui';
 
 import { PageHeader } from '../components/PageHeader';
 import { SectionHeading } from '../components/SectionHeading';
-import {
-  commands,
-  contractRules,
-  gitWorkflow,
-  packages,
-} from '../data/site';
+import { commands, contractRules, gitWorkflow, packages } from '../data/site';
 
 export default function DocsPage() {
   return (

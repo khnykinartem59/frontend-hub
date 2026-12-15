@@ -22,11 +22,7 @@ export function Sidebar() {
 
             return (
               <li key={item.to}>
-                <SidebarNavLink
-                  end={item.end}
-                  icon={<Icon />}
-                  to={item.to}
-                >
+                <SidebarNavLink end={item.end} icon={<Icon />} to={item.to}>
                   {item.label}
                 </SidebarNavLink>
               </li>

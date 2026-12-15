@@ -25,7 +25,11 @@ export function Header({ onOpenMenu }: HeaderProps) {
           Меню
         </Button>
 
-        <Link aria-label="Frontend Hub — на главную" className="shell-brand" to="/">
+        <Link
+          aria-label="Frontend Hub — на главную"
+          className="shell-brand"
+          to="/"
+        >
           <span aria-hidden="true" className="shell-brand__mark">
             FH
           </span>

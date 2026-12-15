@@ -7,21 +7,17 @@ import {
 
 import { classNames } from '../lib/classNames';
 
-export interface CheckboxProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
+export interface CheckboxProps extends Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  'type'
+> {
   description?: ReactNode;
   label: ReactNode;
 }
 
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
   function Checkbox(
-    {
-      className,
-      description,
-      id: providedId,
-      label,
-      ...props
-    },
+    { className, description, id: providedId, label, ...props },
     ref,
   ) {
     const generatedId = useId();

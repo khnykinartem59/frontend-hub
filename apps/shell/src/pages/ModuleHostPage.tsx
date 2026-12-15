@@ -1,12 +1,5 @@
 import { useParams } from 'react-router-dom';
-import {
-  Badge,
-  Card,
-  Divider,
-  Heading,
-  Stack,
-  Text,
-} from 'ui';
+import { Badge, Card, Divider, Heading, Stack, Text } from 'ui';
 
 import { EmptyState } from '../components/EmptyState';
 import { LinkButton } from '../components/LinkButton';

@@ -24,11 +24,7 @@ export default function HomePage() {
             модуль без полной перезагрузки страницы.
           </Text>
           <Stack direction="row" gap="md" wrap>
-            <LinkButton
-              endIcon={<ArrowRightIcon />}
-              size="lg"
-              to="/projects"
-            >
+            <LinkButton endIcon={<ArrowRightIcon />} size="lg" to="/projects">
               Смотреть проекты
             </LinkButton>
             <LinkButton size="lg" to="/docs" variant="secondary">

@@ -61,19 +61,59 @@ export const platformPrinciples: DocSection[] = [
 ];
 
 export const packages: PackageEntry[] = [
-  { path: 'apps/shell', name: 'shell', purpose: 'Оболочка: layout, навигация, маршруты и страницы платформы.' },
-  { path: 'packages/ui', name: 'ui', purpose: 'UI Kit: токены, базовые компоненты и тема.' },
-  { path: 'packages/app-contract', name: 'app-contract', purpose: 'Типы контракта модулей: манифест и маршруты.' },
-  { path: 'projects/*', name: 'finwise · portfolio · quiz-platform · task-manager', purpose: 'Четыре подключаемых проектных модуля.' },
+  {
+    path: 'apps/shell',
+    name: 'shell',
+    purpose: 'Оболочка: layout, навигация, маршруты и страницы платформы.',
+  },
+  {
+    path: 'packages/ui',
+    name: 'ui',
+    purpose: 'UI Kit: токены, базовые компоненты и тема.',
+  },
+  {
+    path: 'packages/app-contract',
+    name: 'app-contract',
+    purpose: 'Типы контракта модулей: манифест и маршруты.',
+  },
+  {
+    path: 'projects/*',
+    name: 'finwise · portfolio · quiz-platform · task-manager',
+    purpose: 'Четыре подключаемых проектных модуля.',
+  },
 ];
 
 export const commands: CommandEntry[] = [
-  { title: 'Установка', command: 'pnpm install', description: 'Ставит зависимости всего workspace из корня.' },
-  { title: 'Запуск', command: 'pnpm dev', description: 'Запускает Shell в режиме разработки.' },
-  { title: 'Типы', command: 'pnpm type-check', description: 'Проверяет типы во всех workspace-пакетах.' },
-  { title: 'Линтер', command: 'pnpm lint', description: 'Проверяет код правилами ESLint.' },
-  { title: 'Форматирование', command: 'pnpm format:check', description: 'Проверяет единое форматирование Prettier.' },
-  { title: 'Сборка', command: 'pnpm build', description: 'Собирает production-версию приложения.' },
+  {
+    title: 'Установка',
+    command: 'pnpm install',
+    description: 'Ставит зависимости всего workspace из корня.',
+  },
+  {
+    title: 'Запуск',
+    command: 'pnpm dev',
+    description: 'Запускает Shell в режиме разработки.',
+  },
+  {
+    title: 'Типы',
+    command: 'pnpm type-check',
+    description: 'Проверяет типы во всех workspace-пакетах.',
+  },
+  {
+    title: 'Линтер',
+    command: 'pnpm lint',
+    description: 'Проверяет код правилами ESLint.',
+  },
+  {
+    title: 'Форматирование',
+    command: 'pnpm format:check',
+    description: 'Проверяет единое форматирование Prettier.',
+  },
+  {
+    title: 'Сборка',
+    command: 'pnpm build',
+    description: 'Собирает production-версию приложения.',
+  },
 ];
 
 export const contractRules: string[] = [

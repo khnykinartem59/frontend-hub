@@ -12,8 +12,16 @@ html {
 
 body {
   background:
-    radial-gradient(circle at 78% 8%, rgba(147, 72, 244, 0.18), transparent 34rem),
-    radial-gradient(circle at 6% 88%, rgba(255, 159, 189, 0.1), transparent 30rem),
+    radial-gradient(
+      circle at 78% 8%,
+      rgba(147, 72, 244, 0.18),
+      transparent 34rem
+    ),
+    radial-gradient(
+      circle at 6% 88%,
+      rgba(255, 159, 189, 0.1),
+      transparent 30rem
+    ),
     var(--fh-color-bg-canvas);
   color: var(--fh-color-text-primary);
   margin: 0;
@@ -305,7 +313,8 @@ code {
 }
 
 .hero__content::after {
-  border: 1px solid color-mix(in srgb, var(--fh-color-accent-300) 30%, transparent);
+  border: 1px solid
+    color-mix(in srgb, var(--fh-color-accent-300) 30%, transparent);
   border-radius: 50%;
   content: '';
   height: 22rem;
@@ -410,19 +419,35 @@ code {
 }
 
 .project-card__cover--peach {
-  background: linear-gradient(135deg, var(--fh-color-peach), var(--fh-color-pink));
+  background: linear-gradient(
+    135deg,
+    var(--fh-color-peach),
+    var(--fh-color-pink)
+  );
 }
 
 .project-card__cover--lavender {
-  background: linear-gradient(135deg, var(--fh-color-accent-200), var(--fh-color-accent-500));
+  background: linear-gradient(
+    135deg,
+    var(--fh-color-accent-200),
+    var(--fh-color-accent-500)
+  );
 }
 
 .project-card__cover--pink {
-  background: linear-gradient(135deg, var(--fh-color-pink), var(--fh-color-accent-400));
+  background: linear-gradient(
+    135deg,
+    var(--fh-color-pink),
+    var(--fh-color-accent-400)
+  );
 }
 
 .project-card__cover--violet {
-  background: linear-gradient(135deg, var(--fh-color-accent-400), var(--fh-color-accent-700));
+  background: linear-gradient(
+    135deg,
+    var(--fh-color-accent-400),
+    var(--fh-color-accent-700)
+  );
 }
 
 .project-card__title {

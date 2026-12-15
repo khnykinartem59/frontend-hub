@@ -50,14 +50,14 @@ export function MemberCard({ member }: MemberCardProps) {
         </Stack>
       </CardBody>
       <CardFooter>
-        <LinkButton
-          size="sm"
-          to={`/members/${member.id}`}
-          variant="secondary"
-        >
+        <LinkButton size="sm" to={`/members/${member.id}`} variant="secondary">
           Профиль
         </LinkButton>
-        <LinkButton size="sm" to={`/projects/${member.projectId}`} variant="ghost">
+        <LinkButton
+          size="sm"
+          to={`/projects/${member.projectId}`}
+          variant="ghost"
+        >
           Проект
         </LinkButton>
       </CardFooter>

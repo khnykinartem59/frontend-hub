@@ -1,8 +1,4 @@
-import {
-  forwardRef,
-  useId,
-  type SelectHTMLAttributes,
-} from 'react';
+import { forwardRef, useId, type SelectHTMLAttributes } from 'react';
 
 import { classNames } from '../lib/classNames';
 
@@ -12,8 +8,10 @@ export interface SelectOption {
   value: string;
 }
 
-export interface SelectProps
-  extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'children'> {
+export interface SelectProps extends Omit<
+  SelectHTMLAttributes<HTMLSelectElement>,
+  'children'
+> {
   error?: string;
   hint?: string;
   label?: string;
