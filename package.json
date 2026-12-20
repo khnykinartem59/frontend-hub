@@ -7,11 +7,17 @@
   "scripts": {
     "dev": "pnpm --filter shell dev",
     "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "type-check": "pnpm typecheck",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "type-check": "pnpm -r type-check",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
+  },
+  "pnpm": {
+    "overrides": {
+      "typescript": "6.0.3"
+    }
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -22,7 +28,8 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.0",
-    "typescript": "6",
+    "prettier": "^3.10.3",
+    "typescript": "~7.0.2",
     "typescript-eslint": "^8.74.0"
   }
 }

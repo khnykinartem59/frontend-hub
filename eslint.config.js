@@ -1,5 +1,5 @@
 import js from '@eslint/js';
-import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'; // <-- добавлен импорт
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
 import importX from 'eslint-plugin-import-x';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
@@ -18,10 +18,8 @@ export default tseslint.config(
       '**/.vite/**',
     ],
   },
-
   js.configs.recommended,
   ...tseslint.configs.recommended,
-
   {
     files: ['**/*.{ts,tsx,js,jsx}'],
     languageOptions: {
@@ -39,13 +37,11 @@ export default tseslint.config(
       'import-x': importX,
     },
     settings: {
-      react: { version: '18.3' },
-      // Замена старого 'import-x/resolver' на новый resolver-next
+      react: { version: '19.3' },
       'import-x/resolver-next': [
         createTypeScriptImportResolver({
           alwaysTryTypes: true,
           noWarnOnMultipleProjects: true,
-          // Указываем все tsconfig в монорепозитории
           project: [
             './tsconfig.base.json',
             './apps/*/tsconfig.json',
@@ -59,14 +55,11 @@ export default tseslint.config(
       ...react.configs.recommended.rules,
       ...react.configs['jsx-runtime'].rules,
       'react/prop-types': 'off',
-
       ...reactHooks.configs.recommended.rules,
-
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },
       ],
-
       '@typescript-eslint/no-unused-vars': [
         'error',
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
@@ -76,7 +69,6 @@ export default tseslint.config(
         'error',
         { prefer: 'type-imports', fixStyle: 'inline-type-imports' },
       ],
-
       'import-x/order': [
         'error',
         {
@@ -94,12 +86,10 @@ export default tseslint.config(
         },
       ],
       'import-x/no-duplicates': 'error',
-
       'no-console': ['warn', { allow: ['warn', 'error'] }],
       'prefer-const': 'error',
     },
   },
-
   {
     files: [
       '**/*.config.{js,ts,mjs,cjs}',
@@ -111,7 +101,6 @@ export default tseslint.config(
       'no-console': 'off',
     },
   },
-
   {
     files: ['**/*.{test,spec}.{ts,tsx}'],
     rules: {
