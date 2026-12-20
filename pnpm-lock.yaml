@@ -80,13 +80,17 @@ importers:
         version: 8.4.1(@types/node@26.6.11)
 
   packages/app-contract:
+    dependencies:
+      react-router-dom:
+        specifier: ^7.1.0
+        version: 7.18.7(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.3
       typescript:
         specifier: 6.0.3
         version: 6.0.3
-      vite:
-        specifier: ^8.4.0
-        version: 8.4.1(@types/node@26.6.11)
 
   packages/config: {}
 
@@ -148,6 +152,9 @@ importers:
 
   projects/finwise:
     dependencies:
+      app-contract:
+        specifier: workspace:*
+        version: link:../../packages/app-contract
       react:
         specifier: ^19.3.1
         version: 19.3.1
