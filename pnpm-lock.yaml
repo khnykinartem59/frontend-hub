@@ -183,6 +183,9 @@ importers:
 
   projects/portfolio:
     dependencies:
+      app-contract:
+        specifier: workspace:*
+        version: link:../../packages/app-contract
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -211,6 +214,9 @@ importers:
 
   projects/quiz-platform:
     dependencies:
+      app-contract:
+        specifier: workspace:*
+        version: link:../../packages/app-contract
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -239,6 +245,9 @@ importers:
 
   projects/task-manager:
     dependencies:
+      app-contract:
+        specifier: workspace:*
+        version: link:../../packages/app-contract
       react:
         specifier: ^19.3.1
         version: 19.3.1
