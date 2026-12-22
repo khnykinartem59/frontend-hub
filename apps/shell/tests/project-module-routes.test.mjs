@@ -58,9 +58,10 @@ test('индексный маршрут каждого модуля открыв
   for (const id of projectIds) {
     await t.test(id, async () => {
       const html = await renderShell(`/projects/${id}/app`);
+      const heading = id === 'finwise' ? 'FinWise' : id;
 
       assert.match(html, /id="main-content"/);
-      assert.ok(html.includes(`<h1>${id}</h1>`));
+      assert.match(html, new RegExp(`<h1(?:\\s[^>]*)?>${heading}</h1>`));
       assert.ok(html.includes(`href="/projects/${id}"`));
     });
   }
@@ -76,7 +77,7 @@ test('неизвестный модуль и неизвестная страни
 
       assert.match(html, /id="main-content"/);
       assert.match(html, /Ошибка 404/);
-      assert.doesNotMatch(html, /<h1>finwise<\/h1>/);
+      assert.doesNotMatch(html, /<h1(?:\s[^>]*)?>FinWise<\/h1>/);
     });
   }
 });
