@@ -1,10 +1,17 @@
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/unbounded';
-import { useMemo, useState } from 'react';
-import { Heading, Select } from 'ui';
+import { Maximize, Minimize } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Button, Heading, Select } from 'ui';
 
 import { Globe } from './globe/Globe';
-import { base, scenarios, simulate, type Settings } from './model/network';
+import {
+  base,
+  scenarios,
+  simulate,
+  toggleSatellite,
+  type Settings,
+} from './model/network';
 import { Telemetry } from './Telemetry';
 import './orbita.css';
 
@@ -25,6 +32,14 @@ export function App() {
   const result = useMemo(() => simulate(settings), [settings]);
   const [tick, setTick] = useState(180);
   const [client, setClient] = useState(0);
+  const [playing, setPlaying] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+  const [full, setFull] = useState(false);
+  const [fullError, setFullError] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
   const index = matchScenario(settings);
   const options = scenarios.map(({ name }, i) => ({
     label: name,
@@ -34,8 +49,38 @@ export function App() {
   if (index === -1)
     options.push({ label: 'Своя конфигурация', value: '-1', disabled: true });
 
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function motion() {
+      if (media.matches) setPlaying(false);
+    }
+    function screen() {
+      setFull(document.fullscreenElement === root.current);
+    }
+    media.addEventListener('change', motion);
+    document.addEventListener('fullscreenchange', screen);
+    return () => {
+      media.removeEventListener('change', motion);
+      document.removeEventListener('fullscreenchange', screen);
+    };
+  }, []);
+
+  async function expand() {
+    setFullError(false);
+    try {
+      if (full) await document.exitFullscreen();
+      else await root.current!.requestFullscreen();
+    } catch {
+      setFullError(true);
+    }
+  }
+  function seek(value: number) {
+    setTick(value);
+    setPlaying(false);
+  }
+  const expandLabel = full ? 'Свернуть' : 'На весь экран';
   return (
-    <div className="orbita">
+    <div ref={root} className="orbita">
       <div className="ob-board">
         <div className="ob-head">
           <Heading level={1}>Орбита</Heading>
@@ -46,20 +91,46 @@ export function App() {
             aria-label="Сценарий"
             onChange={(e) => setSettings(scenarios[+e.target.value].settings)}
           />
+          <div className="ob-actions">
+            <Button size="sm" onClick={() => setPlaying(!playing)}>
+              {playing ? 'Пауза' : 'Пуск'}
+            </Button>
+            {typeof document !== 'undefined' && document.fullscreenEnabled && (
+              <Button
+                size="sm"
+                variant="ghost"
+                aria-label={expandLabel}
+                title={expandLabel}
+                onClick={expand}
+              >
+                {full ? <Minimize /> : <Maximize />}
+              </Button>
+            )}
+          </div>
         </div>
+        {fullError && (
+          <div role="alert">Браузер запретил полноэкранный режим.</div>
+        )}
         <div className="ob-workspace">
           <Globe
-            client={client}
-            tick={tick}
             settings={settings}
+            tick={tick}
+            client={client}
+            active={result.counts[tick]}
             path={result.reports[client].routes[tick].path}
+            running={playing}
+            speed={1}
+            onStep={setTick}
+            onPause={() => setPlaying(false)}
+            onChoose={setClient}
+            onToggle={(id) => setSettings(toggleSatellite(settings, id))}
           />
           <Telemetry
             tick={tick}
             result={result}
             client={client}
             onChoose={setClient}
-            onSeek={setTick}
+            onSeek={seek}
           />
         </div>
       </div>

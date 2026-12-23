@@ -222,6 +222,101 @@
   touch-action: none;
   cursor: grab;
 }
+.ob-sky canvas:active {
+  cursor: grabbing;
+}
+.orbita .ob-sky canvas:focus-visible {
+  outline-offset: -3px;
+}
+.ob-top,
+.ob-bottom {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.ob-top {
+  top: 14px;
+}
+.ob-bottom {
+  bottom: 14px;
+}
+.ob-top > *,
+.ob-bottom > * {
+  pointer-events: auto;
+}
+.ob-live,
+.ob-key {
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+.ob-live,
+.ob-sky .ob-key {
+  text-shadow: 0 1px 4px #07112d;
+}
+.ob-key {
+  gap: 16px;
+}
+.ob-key i,
+.ob-live i,
+.ob-clients i {
+  background: var(--o-ok);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.ob-sky .ob-live i {
+  background: #65f5c5;
+  box-shadow: 0 0 10px #65f5c589;
+}
+.ob-tools {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 5px;
+}
+.orbita .ob-sky .fh-button {
+  width: 35px;
+  height: 35px;
+  min-width: 35px;
+}
+.orbita .ob-sky .fh-button[aria-pressed='true'] {
+  border-color: #a7c2ff;
+  color: #ccd8ff;
+  background: #253c75;
+}
+.ob-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #070c2099;
+}
+.ob-inspect {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 12px;
+  border: 1px solid #dae3ff42;
+  background: #0c1635f5;
+  width: max-content;
+  max-width: 95%;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 10px;
+  font-size: 0.825rem;
+}
+.orbita .ob-inspect .fh-button:first-of-type {
+  width: auto;
+}
 .ob-stats {
   grid-area: stats;
   min-width: 0;
