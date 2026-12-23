@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Badge, Button, Card, Heading, Input, Modal, Select, Text } from 'ui';
 
+import { loadBoard, saveTasks } from './storage';
 import {
   columns,
   createTask,
@@ -16,14 +17,17 @@ const options = columns.map(({ value, label }) => ({ value, label }));
 const dragType = 'application/x-task-manager-id';
 
 export function App() {
-  const [tasks, setTasks] = useState<Task[]>([]);
+  const [{ tasks, temporary }, setBoard] = useState(loadBoard);
   const [title, setTitle] = useState('');
   const [editing, setEditing] = useState<Task | null>(null);
-
   const [deleting, setDeleting] = useState<Task | null>(null);
 
+  function updateTasks(next: Task[]) {
+    setBoard({ tasks: next, temporary: temporary || !saveTasks(next) });
+  }
+
   function move(id: string, status: Status) {
-    setTasks((current) => moveTask(current, id, status));
+    updateTasks(moveTask(tasks, id, status));
   }
 
   return (
@@ -31,13 +35,19 @@ export function App() {
       <Heading level={1} size="h1">
         Task Manager
       </Heading>
+      {temporary && (
+        <Text role="alert">
+          Хранилище недоступно или данные повреждены. Изменения не сохранятся
+          после ухода со страницы.
+        </Text>
+      )}
       <form
         className="task-form"
         onSubmit={(event) => {
           event.preventDefault();
           const task = createTask(title);
           if (!task) return;
-          setTasks((current) => [...current, task]);
+          updateTasks([...tasks, task]);
           setTitle('');
         }}
       >
@@ -134,9 +144,7 @@ export function App() {
             className="task-editor"
             onSubmit={(event) => {
               event.preventDefault();
-              setTasks((current) =>
-                renameTask(current, editing.id, editing.title),
-              );
+              updateTasks(renameTask(tasks, editing.id, editing.title));
               setEditing(null);
             }}
           >
@@ -173,7 +181,7 @@ export function App() {
               <Button
                 variant="danger"
                 onClick={() => {
-                  setTasks((current) => deleteTask(current, deleting.id));
+                  updateTasks(deleteTask(tasks, deleting.id));
                   setDeleting(null);
                 }}
               >
