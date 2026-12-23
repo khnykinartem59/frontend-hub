@@ -32,14 +32,14 @@ pnpm dev
 
 В `pnpm-workspace.yaml` перечислены три группы пакетов.
 
-| Каталог                 | Назначение                                                                              |
-| ----------------------- | --------------------------------------------------------------------------------------- |
-| `apps/shell`            | Оболочка, навигация, маршруты и страницы платформы                                      |
-| `packages/config`       | Общие настройки TypeScript для браузера и Node.js                                       |
-| `packages/app-contract` | Тип `ModuleManifest` для подключения проекта к Shell                                    |
-| `packages/ui`           | [Компоненты, темы и дизайн-токены](packages/ui/README.md)                               |
-| `packages/shared`       | Место для общих типов и функций без привязки к интерфейсу. Пока нет публичных функций   |
-| `projects/*`            | Четыре самостоятельных пакета — `finwise`, `portfolio`, `quiz-platform`, `task-manager` |
+| Каталог                 | Назначение                                                                            |
+| ----------------------- | ------------------------------------------------------------------------------------- |
+| `apps/shell`            | Оболочка, навигация, маршруты и страницы платформы                                    |
+| `packages/config`       | Общие настройки TypeScript для браузера и Node.js                                     |
+| `packages/app-contract` | Тип `ModuleManifest` для подключения проекта к Shell                                  |
+| `packages/ui`           | [Компоненты, темы и дизайн-токены](packages/ui/README.md)                             |
+| `packages/shared`       | Место для общих типов и функций без привязки к интерфейсу. Пока нет публичных функций |
+| `projects/*`            | Четыре самостоятельных пакета — `finwise`, `portfolio`, `orbita`, `task-manager`      |
 
 У каждого пакета свой `package.json`. Объявляйте зависимость в пакете, который
 её импортирует. Для локальных пакетов используйте `workspace:*`, чтобы pnpm
@@ -80,7 +80,7 @@ import { Button, Card } from 'ui';
 
 ### Подключение к Shell
 
-Shell загружает FinWise, Portfolio, Quiz Platform и Task Manager по мере
+Shell загружает FinWise, Portfolio, [Орбиту](projects/orbita/README.md) и Task Manager по мере
 открытия их страниц. Каждый пакет предоставляет маршруты через именованный
 экспорт `manifest` по контракту `ModuleManifest`. Например, FinWise
 открывается по адресу `/projects/finwise/app`. Бизнес-логика остаётся в проекте.

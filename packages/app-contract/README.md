@@ -4,12 +4,12 @@
 
 ## Подключённые модули
 
-| Пакет и идентификатор | Манифест                                                   | Адрес в Shell                 |
-| --------------------- | ---------------------------------------------------------- | ----------------------------- |
-| `finwise`             | [FinWise](../../projects/finwise/src/index.ts)             | `/projects/finwise/app`       |
-| `portfolio`           | [Portfolio](../../projects/portfolio/src/index.ts)         | `/projects/portfolio/app`     |
-| `quiz-platform`       | [Quiz Platform](../../projects/quiz-platform/src/index.ts) | `/projects/quiz-platform/app` |
-| `task-manager`        | [Task Manager](../../projects/task-manager/src/index.ts)   | `/projects/task-manager/app`  |
+| Пакет и идентификатор | Манифест                                                 | Адрес в Shell                |
+| --------------------- | -------------------------------------------------------- | ---------------------------- |
+| `finwise`             | [FinWise](../../projects/finwise/src/index.ts)           | `/projects/finwise/app`      |
+| `portfolio`           | [Portfolio](../../projects/portfolio/src/index.ts)       | `/projects/portfolio/app`    |
+| `orbita`              | [Орбита](../../projects/orbita/src/index.ts)             | `/projects/orbita/app`       |
+| `task-manager`        | [Task Manager](../../projects/task-manager/src/index.ts) | `/projects/task-manager/app` |
 
 В каждом манифесте задан индексный маршрут для существующего компонента `App`. При разработке проекта его страницы добавляются к маршрутам в том же манифесте.
 
@@ -52,4 +52,4 @@ pnpm build
 
 Проверка типов охватывает контракт и манифесты. Тесты Shell проверяют ссылки из каталога, отображение четырёх модулей и обработку 404. Сборка включает Shell и самостоятельные приложения. Для локального запуска одного проекта используется его имя пакета, например `pnpm --filter portfolio dev`.
 
-Для ручной проверки запускается `pnpm dev`. Каждый адрес из таблицы проверяется переходом из каталога и открытием напрямую. Стартовый экран проекта отображает имя пакета и ссылку на его карточку. Навигация Frontend Hub остаётся доступной при переходах между модулями и при открытии неизвестного пути.
+Для ручной проверки запускается `pnpm dev`. Каждый адрес из таблицы проверяется переходом из каталога и открытием напрямую. У каждого модуля есть ссылка на его карточку. У [«Орбиты»](../../projects/orbita/README.md) проверьте отображение Земли и выбор сценария. Навигация Frontend Hub остаётся доступной при переходах между модулями и при открытии неизвестного пути.

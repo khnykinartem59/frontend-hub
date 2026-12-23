@@ -14,8 +14,8 @@
   "dependencies": {
     "app-contract": "workspace:*",
     "finwise": "workspace:*",
+    "orbita": "workspace:*",
     "portfolio": "workspace:*",
-    "quiz-platform": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.1.0",

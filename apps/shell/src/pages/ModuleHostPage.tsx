@@ -59,7 +59,7 @@ function createModuleEntry(
 const projectModules = new Map([
   createModuleEntry('finwise', () => import('finwise')),
   createModuleEntry('portfolio', () => import('portfolio')),
-  createModuleEntry('quiz-platform', () => import('quiz-platform')),
+  createModuleEntry('orbita', () => import('orbita')),
   createModuleEntry('task-manager', () => import('task-manager')),
 ]);
 

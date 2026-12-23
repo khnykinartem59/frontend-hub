@@ -430,6 +430,19 @@ code {
   margin-bottom: var(--fh-space-4);
 }
 
+.project-card__cover:has(img) {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card__cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .project-card__cover--peach {
   background: linear-gradient(
     135deg,
