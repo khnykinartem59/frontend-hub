@@ -7,7 +7,8 @@ const server = await createServer({
   server: { middlewareMode: true, hmr: false, watch: null },
 });
 after(() => server.close());
-const { createTask, moveTask } = await server.ssrLoadModule('/src/tasks.ts');
+const { createTask, moveTask, renameTask } =
+  await server.ssrLoadModule('/src/tasks.ts');
 
 test('новая задача получает название без пробелов по краям и начальный статус', () => {
   assert.equal(createTask('   '), null);
@@ -26,4 +27,15 @@ test('перенос меняет только статус выбранной �
     moved[1],
   ]);
   assert.deepEqual(moveTask(moved, 'missing', 'todo'), moved);
+});
+
+test('переименование сохраняет статус и не затрагивает одноимённую карточку', () => {
+  const first = createTask('Тест');
+  const second = { ...createTask('Тест'), status: 'doing' };
+  const tasks = [first, second];
+  assert.deepEqual(renameTask(tasks, second.id, '   '), tasks);
+  assert.deepEqual(renameTask(tasks, second.id, '  Отчёт '), [
+    first,
+    { ...second, title: 'Отчёт' },
+  ]);
 });

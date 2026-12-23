@@ -1,7 +1,14 @@
 import { useState } from 'react';
-import { Badge, Button, Card, Heading, Input, Select, Text } from 'ui';
+import { Badge, Button, Card, Heading, Input, Modal, Select, Text } from 'ui';
 
-import { columns, createTask, moveTask, type Status, type Task } from './tasks';
+import {
+  columns,
+  createTask,
+  moveTask,
+  renameTask,
+  type Status,
+  type Task,
+} from './tasks';
 import './board.css';
 
 const options = columns.map(({ value, label }) => ({ value, label }));
@@ -10,6 +17,8 @@ const dragType = 'application/x-task-manager-id';
 export function App() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [title, setTitle] = useState('');
+
+  const [editing, setEditing] = useState<Task | null>(null);
 
   function move(id: string, status: Status) {
     setTasks((current) => moveTask(current, id, status));
@@ -91,12 +100,55 @@ export function App() {
                       move(task.id, status);
                     }}
                   />
+                  <div className="task-actions">
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={() => setEditing(task)}
+                    >
+                      Изменить
+                    </Button>
+                  </div>
                 </Card>
               ))}
             </section>
           );
         })}
       </div>
+      <Modal
+        open={editing !== null}
+        onClose={() => setEditing(null)}
+        title="Изменить задачу"
+      >
+        {editing && (
+          <form
+            className="task-editor"
+            onSubmit={(event) => {
+              event.preventDefault();
+              setTasks((current) =>
+                renameTask(current, editing.id, editing.title),
+              );
+              setEditing(null);
+            }}
+          >
+            <Input
+              label="Название задачи"
+              value={editing.title}
+              onChange={(event) =>
+                setEditing({ ...editing, title: event.target.value })
+              }
+            />
+            <div className="task-actions">
+              <Button variant="secondary" onClick={() => setEditing(null)}>
+                Отмена
+              </Button>
+              <Button type="submit" disabled={!editing.title.trim()}>
+                Сохранить
+              </Button>
+            </div>
+          </form>
+        )}
+      </Modal>
     </div>
   );
 }
