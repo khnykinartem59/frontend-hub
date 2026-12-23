@@ -573,6 +573,56 @@
   right: 0;
   line-height: 24px;
 }
+.orbita .fh-modal__panel {
+  max-height: min(86dvh, 48rem);
+  display: flex;
+  flex-direction: column;
+  background: var(--o-surface);
+  color: var(--o-ink);
+  border-color: var(--o-line);
+}
+.ob-modal .fh-modal__content {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.ob-modal .fh-modal__description {
+  color: var(--o-note);
+}
+.ob-modal .fh-modal__footer {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ob-form {
+  display: grid;
+  gap: 14px;
+  font-weight: 600;
+}
+.ob-form .fh-segment {
+  flex: 1;
+}
+.ob-form .fh-segmented-control {
+  width: 100%;
+}
+.ob-params {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ob-modal summary {
+  cursor: pointer;
+  color: var(--o-chosen);
+  font-weight: 700;
+}
+.ob-modal .ob-failures {
+  display: grid;
+  margin-top: 12px;
+  gap: 4px;
+  grid-template-columns: repeat(auto-fit, minmax(46px, 1fr));
+}
+.orbita .ob-failures .fh-segment--active {
+  color: #391323;
+  background: #ff94a5;
+}
 @container (max-width: 830px) {
   .ob-head {
     padding: 12px 14px;
