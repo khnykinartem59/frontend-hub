@@ -109,7 +109,7 @@ export function App() {
             <Button
               variant="secondary"
               size="sm"
-              aria-label="Настройки сети"
+              aria-label="Настроить сеть"
               title="Настройки сети"
               startIcon={<SlidersHorizontal />}
               onClick={() => setPanel('setup')}

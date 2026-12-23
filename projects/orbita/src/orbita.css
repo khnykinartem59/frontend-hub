@@ -31,8 +31,8 @@
   --o-chosen: #3d4caa;
   --o-hover: #5161ac12;
   --o-on: #495bf51a;
-  --o-ok: #137962;
-  --o-chart: #27b899;
+  --o-ok: #09614e;
+  --o-chart: #0b8b78;
   --o-stop: #ba304d;
   --o-mark: #844701;
   --o-shadow: var(--fh-shadow-sm);
@@ -473,6 +473,7 @@
   margin-left: auto;
 }
 .ob-chart {
+  --row: 26px;
   display: grid;
   grid-template-columns: 46px minmax(0, 1fr);
   margin-top: 11px;
@@ -488,7 +489,7 @@
   color: var(--o-note);
   justify-content: flex-start;
   font-size: 0.75rem;
-  height: 20px;
+  height: var(--row);
 }
 .orbita .ob-names .fh-button[aria-pressed='true'] {
   color: var(--o-ink);
@@ -499,6 +500,9 @@
   min-width: 0;
 }
 .ob-tracks svg {
+  height: 100%;
+  position: absolute;
+  inset: 0;
   display: block;
 }
 .ob-tracks rect:not([rx]) {
@@ -536,12 +540,12 @@
 .ob-tracks input::-webkit-slider-thumb {
   width: 1px;
   appearance: none;
-  height: 60px;
+  height: calc(3 * var(--row));
 }
 .ob-tracks input::-moz-range-thumb {
   width: 1px;
   border: none;
-  height: 60px;
+  height: calc(3 * var(--row));
 }
 .ob-tracks:has(input:focus-visible) {
   outline: 2px solid var(--o-chosen);
@@ -551,9 +555,9 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 60px;
+  top: 100%;
   color: var(--o-note);
-  font-size: 0.69rem;
+  font-size: 0.75rem;
 }
 .orbita .ob-hours .fh-button {
   position: absolute;
