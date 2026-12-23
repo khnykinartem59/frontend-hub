@@ -387,8 +387,12 @@
   gap: 12px;
   flex: 1;
 }
+.ob-route-line {
+  margin: 0;
+  padding: 0;
+}
 .ob-route-line,
-.ob-route-line span {
+.ob-route-line li {
   display: flex;
   align-items: center;
   gap: 5px;
