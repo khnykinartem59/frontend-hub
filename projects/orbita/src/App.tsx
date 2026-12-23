@@ -3,6 +3,7 @@ import '@fontsource-variable/unbounded';
 import { useMemo, useState } from 'react';
 import { Heading, Select } from 'ui';
 
+import { Globe } from './globe/Globe';
 import { base, scenarios, simulate, type Settings } from './model/network';
 import { Telemetry } from './Telemetry';
 import './orbita.css';
@@ -46,13 +47,21 @@ export function App() {
             onChange={(e) => setSettings(scenarios[+e.target.value].settings)}
           />
         </div>
-        <Telemetry
-          tick={tick}
-          result={result}
-          client={client}
-          onChoose={setClient}
-          onSeek={setTick}
-        />
+        <div className="ob-workspace">
+          <Globe
+            client={client}
+            tick={tick}
+            settings={settings}
+            path={result.reports[client].routes[tick].path}
+          />
+          <Telemetry
+            tick={tick}
+            result={result}
+            client={client}
+            onChoose={setClient}
+            onSeek={setTick}
+          />
+        </div>
       </div>
     </div>
   );
