@@ -13,6 +13,7 @@ import {
   type Settings,
 } from './model/network';
 import { Telemetry } from './Telemetry';
+import { Timeline } from './Timeline';
 import './orbita.css';
 
 function matchScenario(settings: Settings) {
@@ -37,6 +38,7 @@ export function App() {
       typeof window !== 'undefined' &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
+  const [speed, setSpeed] = useState(1);
   const [full, setFull] = useState(false);
   const [fullError, setFullError] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -92,9 +94,6 @@ export function App() {
             onChange={(e) => setSettings(scenarios[+e.target.value].settings)}
           />
           <div className="ob-actions">
-            <Button size="sm" onClick={() => setPlaying(!playing)}>
-              {playing ? 'Пауза' : 'Пуск'}
-            </Button>
             {typeof document !== 'undefined' && document.fullscreenEnabled && (
               <Button
                 size="sm"
@@ -119,7 +118,7 @@ export function App() {
             active={result.counts[tick]}
             path={result.reports[client].routes[tick].path}
             running={playing}
-            speed={1}
+            speed={speed}
             onStep={setTick}
             onPause={() => setPlaying(false)}
             onChoose={setClient}
@@ -131,6 +130,17 @@ export function App() {
             client={client}
             onChoose={setClient}
             onSeek={seek}
+          />
+          <Timeline
+            tick={tick}
+            client={client}
+            result={result}
+            playing={playing}
+            speed={speed}
+            onPlay={() => setPlaying(!playing)}
+            onSpeed={setSpeed}
+            onSeek={seek}
+            onChoose={setClient}
           />
         </div>
       </div>
