@@ -1,0 +1,329 @@
+/* Все стили модуля ограничены его корневым элементом или префиксом ob-. */
+.orbita {
+  --fh-font-sans: 'Manrope Variable', sans-serif;
+  --ob-display: 'Unbounded Variable', var(--fh-font-sans);
+  --o-surface: color-mix(in srgb, var(--fh-color-bg-canvas) 53%, #1b2e55);
+  --o-panel: color-mix(in srgb, var(--o-surface) 75%, #070f26);
+  --o-line: #b7d0ff27;
+  --o-ink: var(--fh-color-text-primary);
+  --o-note: #afbedb;
+  --o-chosen: #adbbff;
+  --o-hover: #a8baff14;
+  --o-on: #899fff26;
+  --o-ok: #5bdfc2;
+  --o-stop: #ff8092;
+  --o-chart: var(--o-ok);
+  --o-mark: #ffcc87;
+  --o-button: #acb8ff;
+  --o-shadow: 0 15px 45px #05051c33;
+  font: 500 0.875rem/1.5 var(--fh-font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--o-ink);
+  container-type: inline-size;
+  min-width: 0;
+}
+
+[data-theme='light'] .orbita {
+  --o-surface: #f8f9ff;
+  --o-panel: #f0f4ff;
+  --o-line: #263e7d2e;
+  --o-note: #4d5e7b;
+  --o-chosen: #3d4caa;
+  --o-hover: #5161ac12;
+  --o-on: #495bf51a;
+  --o-ok: #137962;
+  --o-chart: #27b899;
+  --o-stop: #ba304d;
+  --o-mark: #844701;
+  --o-shadow: var(--fh-shadow-sm);
+}
+.orbita:fullscreen {
+  background: var(--o-panel);
+  padding: clamp(8px, 1.5vw, 24px);
+  overflow: auto;
+  display: grid;
+  align-items: safe center;
+}
+.orbita,
+.orbita * {
+  box-sizing: border-box;
+}
+.ob-board {
+  background: var(--o-surface);
+  border: 1px solid var(--o-line);
+  border-radius: var(--fh-radius-lg);
+  box-shadow: var(--o-shadow);
+  overflow: hidden;
+}
+.orbita .fh-button,
+.orbita .fh-segment,
+.orbita .fh-select {
+  font-weight: 650;
+  font-size: 0.8125rem;
+}
+.orbita .fh-button {
+  border-radius: var(--fh-radius-sm);
+  min-width: 36px;
+  padding-inline: 13px;
+  gap: 7px;
+  white-space: normal;
+}
+.orbita .fh-button:is(.fh-button--secondary, .fh-button--ghost),
+.orbita .fh-select-shell {
+  background: var(--o-hover);
+  color: var(--o-ink);
+  border-color: var(--o-line);
+}
+.orbita .fh-button:hover:is(.fh-button--secondary, .fh-button--ghost) {
+  background: var(--o-on);
+  border-color: var(--o-chosen);
+}
+.orbita .fh-button > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.orbita .fh-button:has(> span:only-child > svg:only-child) {
+  padding-inline: 0;
+}
+.orbita .fh-button svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.9;
+}
+.orbita .fh-button--primary {
+  background: var(--o-button);
+  color: #101630;
+  box-shadow: none;
+}
+.orbita .fh-button--primary:hover {
+  background: #c8ceff;
+}
+.orbita .fh-select-shell {
+  min-height: 38px;
+  border-radius: var(--fh-radius-sm);
+}
+.orbita .fh-select {
+  padding-left: 13px;
+  color: var(--o-ink);
+  width: 100%;
+}
+.orbita .fh-select option {
+  background: var(--o-surface);
+  color: var(--o-ink);
+}
+.orbita .fh-select-shell:focus-within {
+  outline: 2px solid var(--o-chosen);
+  outline-offset: 2px;
+}
+.orbita .fh-segmented-control {
+  align-items: center;
+  width: fit-content;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+  border: 1px solid var(--o-line);
+  background: var(--o-hover);
+  padding: 3px;
+  border-radius: 10px;
+}
+.orbita .fh-segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 29px;
+  padding: 0 10px;
+  background: transparent;
+  color: var(--o-note);
+  box-shadow: none;
+  border-radius: 7px;
+  border-color: transparent;
+  transition:
+    background var(--fh-duration-fast),
+    color var(--fh-duration-fast);
+}
+.orbita .fh-segment:hover {
+  background: var(--o-hover);
+  color: var(--o-ink);
+}
+.orbita .fh-segment--active,
+.orbita .fh-segment--active:hover {
+  background: var(--o-button);
+  color: #111735;
+}
+.orbita :is(.fh-button, .fh-segment, canvas, summary):focus-visible {
+  outline: 2px solid var(--o-chosen);
+  outline-offset: 2px;
+}
+.ob-head,
+.ob-actions,
+.ob-stat-head,
+.ob-top,
+.ob-bottom,
+.ob-key,
+.ob-key span,
+.ob-layers,
+.ob-playback,
+.ob-transport,
+.ob-inspect,
+.ob-live,
+.ob-gap {
+  display: flex;
+  align-items: center;
+  gap: var(--fh-space-2);
+}
+.ob-head {
+  padding: 15px 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid var(--o-line);
+}
+.ob-head .fh-heading {
+  font: 600 1.48rem/1.2 var(--ob-display);
+  letter-spacing: -0.04em;
+  margin-right: auto;
+  color: var(--o-ink);
+}
+.ob-scenario {
+  width: 210px;
+  min-width: 0;
+}
+.ob-live,
+.ob-key {
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+.ob-live,
+.ob-sky .ob-key {
+  text-shadow: 0 1px 4px #07112d;
+}
+.ob-key {
+  gap: 16px;
+}
+.ob-key i,
+.ob-live i,
+.ob-clients i {
+  background: var(--o-ok);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.ob-stats {
+  grid-area: stats;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-inline-start: 1px solid var(--o-line);
+  padding: 19px 18px;
+  gap: 13px;
+}
+.ob-stat-head,
+.ob-gap {
+  justify-content: space-between;
+}
+.ob-stat-head .fh-heading {
+  color: var(--o-ink);
+  font: 750 1rem/1.4 var(--fh-font-sans);
+  letter-spacing: -0.015em;
+}
+.ob-stat-head > span,
+.ob-gap span,
+.ob-route dt {
+  color: var(--o-note);
+  font-size: 0.78rem;
+}
+.orbita .ob-clients {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  padding: 0;
+  gap: 4px;
+  background: none;
+  border: none;
+}
+.orbita .ob-clients .fh-segment {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  gap: 8px;
+  text-align: left;
+  padding: 0 9px;
+  min-height: 42px;
+  border: 1px solid var(--o-line);
+  color: var(--o-ink);
+  border-radius: 10px;
+}
+.orbita .ob-clients .fh-segment--active {
+  border-color: var(--o-chosen);
+  background: var(--o-on);
+}
+.ob-clients span {
+  font-size: 0.68rem;
+  color: var(--o-note);
+  font-weight: 550;
+}
+.ob-clients b {
+  font-size: 0.82rem;
+}
+.ob-clients .ob-off,
+.ob-time .ob-key span:nth-child(2) i {
+  background: var(--o-stop);
+  border-radius: 2px;
+}
+.ob-route {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--o-line);
+  margin-top: 3px;
+  padding-top: 14px;
+  gap: 12px;
+  flex: 1;
+}
+.ob-route-line,
+.ob-route-line span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  color: var(--o-mark);
+  font-size: 0.79rem;
+  font-weight: 750;
+}
+.ob-route-line svg {
+  width: 14px;
+  height: 14px;
+}
+.ob-disconnected {
+  display: grid;
+  align-content: center;
+  min-height: 78px;
+  color: var(--o-stop);
+  gap: 6px;
+  font-size: 0.83rem;
+}
+.ob-disconnected span {
+  color: var(--o-note);
+}
+.ob-route dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+}
+.ob-route dd {
+  margin: 2px 0 0;
+  font-weight: 750;
+  font-size: 1rem;
+}
+.ob-gap {
+  margin-top: auto;
+}
+.ob-gap strong {
+  font-size: 0.81rem;
+}
+.orbita .ob-next {
+  color: var(--o-chosen);
+  background: transparent;
+  width: 100%;
+  justify-content: space-between;
+}
