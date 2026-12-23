@@ -623,6 +623,68 @@
   color: #391323;
   background: #ff94a5;
 }
+.orbita .ob-compare {
+  max-width: min(94vw, 630px);
+}
+.ob-compare table {
+  margin-top: 14px;
+  width: 100%;
+  font-size: 0.825rem;
+  border-collapse: collapse;
+}
+.ob-compare :is(th, td) {
+  padding: 0.65rem 0.24rem;
+  text-align: right;
+  border-bottom: 1px solid var(--o-line);
+}
+.ob-compare th:first-child {
+  text-align: left;
+}
+.ob-compare td {
+  color: var(--o-ok);
+  font-weight: 750;
+  white-space: nowrap;
+}
+.ob-compare .ob-low {
+  color: var(--o-stop);
+}
+.ob-compare tr:first-child td {
+  background: var(--o-hover);
+}
+.ob-compare p {
+  line-height: 1.65;
+}
+.ob-calculating {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 200px;
+}
+.ob-matrix {
+  display: grid;
+  grid-template-columns: auto repeat(4, minmax(0, 1fr));
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  font-size: 0.8rem;
+}
+.ob-cell {
+  display: contents;
+}
+.orbita .ob-cell .fh-button {
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+}
+.orbita .ob-cell .fh-button[data-target='true'] {
+  color: var(--o-ok);
+  background: color-mix(in srgb, var(--o-ok) 14%, transparent);
+}
+.orbita .ob-cell .fh-button[aria-pressed='true'] {
+  border-color: var(--o-chosen);
+  box-shadow: inset 0 0 0 1px var(--o-chosen);
+}
+
 @container (max-width: 830px) {
   .ob-head {
     padding: 12px 14px;

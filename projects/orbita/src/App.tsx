@@ -1,10 +1,15 @@
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/unbounded';
-import { Maximize, Minimize, SlidersHorizontal } from 'lucide-react';
+import {
+  ChartNoAxesColumn,
+  Maximize,
+  Minimize,
+  SlidersHorizontal,
+} from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, Heading, Select } from 'ui';
 
-import { Setup } from './Experiments';
+import { Compare, Setup } from './Experiments';
 import { Globe } from './globe/Globe';
 import {
   base,
@@ -40,7 +45,7 @@ export function App() {
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
   const [speed, setSpeed] = useState(1);
-  const [panel, setPanel] = useState<'setup' | null>(null);
+  const [panel, setPanel] = useState<'setup' | 'compare' | null>(null);
   const [full, setFull] = useState(false);
   const [fullError, setFullError] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -111,6 +116,16 @@ export function App() {
             >
               Настроить
             </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              aria-label="Сравнить сценарии"
+              title="Сравнить сценарии"
+              startIcon={<ChartNoAxesColumn />}
+              onClick={() => setPanel('compare')}
+            >
+              Сравнить
+            </Button>
             {typeof document !== 'undefined' && document.fullscreenEnabled && (
               <Button
                 size="sm"
@@ -163,6 +178,14 @@ export function App() {
       </div>
       {panel === 'setup' && (
         <Setup settings={settings} onClose={close} onApply={apply} />
+      )}
+      {panel === 'compare' && (
+        <Compare
+          settings={settings}
+          result={result}
+          onClose={close}
+          onApply={apply}
+        />
       )}
     </div>
   );
