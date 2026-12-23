@@ -8,18 +8,7 @@ html {
   scroll-behavior: smooth;
 }
 body {
-  background:
-    radial-gradient(
-      circle at 76% 10%,
-      rgba(147, 72, 244, 0.18),
-      transparent 32rem
-    ),
-    radial-gradient(
-      circle at 8% 82%,
-      rgba(255, 159, 189, 0.1),
-      transparent 28rem
-    ),
-    var(--fh-color-bg-canvas);
+  background: var(--fh-color-bg-canvas);
   color: var(--fh-color-text-primary);
   margin: 0;
   min-width: 20rem;
@@ -63,11 +52,7 @@ select {
   margin-top: var(--fh-space-6);
   max-width: 13ch;
 }
-.showcase-hero__title::first-line {
-  background: var(--fh-gradient-accent);
-  background-clip: text;
-  color: transparent;
-}
+
 .showcase-hero__copy {
   margin-top: var(--fh-space-4);
   max-width: 42rem;
@@ -87,6 +72,9 @@ select {
   top: var(--fh-space-3);
   z-index: 4;
 }
+.showcase-content > div {
+  scroll-margin-top: 6rem;
+}
 .showcase-content {
   display: grid;
   gap: var(--fh-space-10);
@@ -104,6 +92,10 @@ select {
   display: grid;
   gap: var(--fh-space-4);
   grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.token-grid .fh-text,
+.showcase .fh-heading {
+  overflow-wrap: anywhere;
 }
 .token-swatch {
   border: 1px solid var(--fh-color-border-default);
@@ -150,6 +142,18 @@ select {
 }
 
 @media (max-width: 640px) {
+  .showcase .fh-heading--display {
+    font-size: clamp(1.6rem, 7vw, 2.4rem);
+  }
+  .showcase .fh-button,
+  .showcase .fh-segment {
+    min-width: 0;
+    height: auto;
+    min-height: var(--fh-control-height-md);
+    line-height: 1.3;
+    padding: var(--fh-space-2) var(--fh-space-3);
+    overflow-wrap: anywhere;
+  }
   .showcase {
     padding-top: var(--fh-space-4);
   }
@@ -162,6 +166,6 @@ select {
   .token-grid,
   .form-grid,
   .project-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
