@@ -10,12 +10,14 @@ export interface HeaderProps {
 export function Header({ onOpenMenu }: HeaderProps) {
   const { resolvedTheme, setTheme } = useTheme();
   const isDark = resolvedTheme === 'dark';
+  const nextTheme = isDark ? 'Светлая тема' : 'Тёмная тема';
 
   return (
     <header className="shell-header">
       <div className="shell-header__inner">
         <Button
-          aria-label="Открыть меню навигации"
+          aria-label="Меню навигации"
+          aria-haspopup="dialog"
           className="shell-header__menu"
           onClick={onOpenMenu}
           size="sm"
@@ -30,26 +32,20 @@ export function Header({ onOpenMenu }: HeaderProps) {
           className="shell-brand"
           to="/"
         >
-          <span aria-hidden="true" className="shell-brand__mark">
-            FH
-          </span>
-          <span className="shell-brand__text">
-            <span className="shell-brand__name">Frontend Hub</span>
-            <span className="shell-brand__caption">учебная платформа</span>
-          </span>
+          <img alt="" width="38" height="38" src="/favicon.svg" />
+          <span className="shell-brand__name">Frontend Hub</span>
         </Link>
 
         <div className="shell-header__actions">
           <Button
-            aria-label={
-              isDark ? 'Включить светлую тему' : 'Включить тёмную тему'
-            }
+            aria-label={nextTheme}
+            title={nextTheme}
             onClick={() => setTheme(isDark ? 'light' : 'dark')}
             size="sm"
             startIcon={isDark ? <SunIcon /> : <MoonIcon />}
             variant="secondary"
           >
-            {isDark ? 'Светлая тема' : 'Тёмная тема'}
+            {nextTheme}
           </Button>
         </div>
       </div>
