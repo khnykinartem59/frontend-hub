@@ -65,3 +65,31 @@
     padding-block: var(--fh-space-4);
   }
 }
+
+.task-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--fh-space-3);
+}
+
+.task-card {
+  display: grid;
+  gap: var(--fh-space-3);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  cursor: grab;
+}
+
+.task-card:active {
+  cursor: grabbing;
+}
+
+.task-column:has(.task-card):hover {
+  border-color: var(--fh-color-border-default);
+}
+
+@container (max-width: 30rem) {
+  .task-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
