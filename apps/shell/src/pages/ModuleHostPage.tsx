@@ -28,10 +28,14 @@ function createModuleEntry(
     const routes: RouteObject[] = [
       {
         element: (
-          <section aria-label={manifest.title} className="page">
+          <section aria-label={manifest.title} className="page module-host">
             <div>
-              <LinkButton to={`/projects/${projectId}`} variant="secondary">
-                Страница проекта
+              <LinkButton
+                to={`/projects/${projectId}`}
+                variant="ghost"
+                size="sm"
+              >
+                ← Страница проекта
               </LinkButton>
             </div>
             <Outlet />
