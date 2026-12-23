@@ -501,22 +501,17 @@ code {
 }
 
 .project-card__cover {
-  align-items: center;
-  aspect-ratio: 16 / 6;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: var(--fh-radius-md);
-  color: var(--fh-color-text-inverse);
-  display: flex;
-  font-size: clamp(1.6rem, 4vw, 2.4rem);
-  font-weight: 700;
-  justify-content: center;
-  letter-spacing: -0.04em;
-  margin-bottom: var(--fh-space-4);
-}
-
-.project-card__cover:has(img) {
+  aspect-ratio: 46 / 19;
   position: relative;
   overflow: hidden;
+  display: grid;
+  place-items: center;
+  font-size: var(--fh-font-size-2xl);
+  font-weight: 700;
+  color: var(--fh-color-on-highlight);
+  background: var(--fh-color-highlight);
+  border-radius: var(--fh-radius-md);
+  margin-bottom: var(--fh-space-4);
 }
 
 .project-card__cover img {
@@ -525,38 +520,6 @@ code {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.project-card__cover--peach {
-  background: linear-gradient(
-    135deg,
-    var(--fh-color-peach),
-    var(--fh-color-pink)
-  );
-}
-
-.project-card__cover--lavender {
-  background: linear-gradient(
-    135deg,
-    var(--fh-color-accent-200),
-    var(--fh-color-accent-500)
-  );
-}
-
-.project-card__cover--pink {
-  background: linear-gradient(
-    135deg,
-    var(--fh-color-pink),
-    var(--fh-color-accent-400)
-  );
-}
-
-.project-card__cover--violet {
-  background: linear-gradient(
-    135deg,
-    var(--fh-color-accent-400),
-    var(--fh-color-accent-700)
-  );
 }
 
 .project-card__title {

@@ -13,6 +13,7 @@ import { type Project, projectStatusLabel } from '../data/projects';
 
 import { ArrowRightIcon } from './Icons';
 import { LinkButton } from './LinkButton';
+import { ProjectCover } from './ProjectCover';
 
 export interface ProjectCardProps {
   project: Project;
@@ -21,16 +22,7 @@ export interface ProjectCardProps {
 export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <Card className="project-card" interactive padding="md">
-      <div
-        aria-hidden="true"
-        className={`project-card__cover project-card__cover--${project.accent}`}
-      >
-        {project.cover ? (
-          <img alt="" loading="lazy" src={project.cover} />
-        ) : (
-          <span>{project.monogram}</span>
-        )}
-      </div>
+      <ProjectCover project={project} />
       <CardHeader>
         <div className="project-card__title">
           <Badge tone="accent">{project.category}</Badge>
