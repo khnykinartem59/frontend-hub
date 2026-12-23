@@ -58,10 +58,40 @@ test('индексный маршрут каждого модуля открыв
   for (const id of projectIds) {
     await t.test(id, async () => {
       const html = await renderShell(`/projects/${id}/app`);
+      const heading = id === 'finwise' ? 'FinWise' : id;
 
       assert.match(html, /id="main-content"/);
-      assert.ok(html.includes(`<h1>${id}</h1>`));
+      assert.match(html, new RegExp(`<h1(?:\\s[^>]*)?>${heading}</h1>`));
       assert.ok(html.includes(`href="/projects/${id}"`));
+    });
+  }
+});
+
+test('история FinWise открывается по вложенному адресу и ссылается на панель', async () => {
+  const dashboard = await renderShell('/projects/finwise/app');
+  const history = await renderShell('/projects/finwise/app/transactions');
+
+  assert.ok(dashboard.includes('href="/projects/finwise/app/transactions"'));
+  assert.match(history, /id="main-content"/);
+  assert.match(history, /<h1(?:\s[^>]*)?>История транзакций<\/h1>/);
+  assert.ok(history.includes('href="/projects/finwise/app"'));
+  assert.doesNotMatch(history, /Ошибка 404/);
+});
+
+test('счета, категории, цели и профиль FinWise открываются внутри Shell', async (t) => {
+  for (const [segment, heading] of [
+    ['accounts', 'Счета'],
+    ['categories', 'Категории'],
+    ['goals', 'Финансовые цели'],
+    ['settings', 'Профиль'],
+  ]) {
+    await t.test(segment, async () => {
+      const html = await renderShell(`/projects/finwise/app/${segment}`);
+
+      assert.match(html, /id="main-content"/);
+      assert.match(html, new RegExp(`<h1(?:\\s[^>]*)?>${heading}</h1>`));
+      assert.ok(html.includes('href="/projects/finwise/app"'));
+      assert.ok(html.includes('href="/projects/finwise/app/transactions"'));
     });
   }
 });
@@ -76,7 +106,7 @@ test('неизвестный модуль и неизвестная страни
 
       assert.match(html, /id="main-content"/);
       assert.match(html, /Ошибка 404/);
-      assert.doesNotMatch(html, /<h1>finwise<\/h1>/);
+      assert.doesNotMatch(html, /<h1(?:\s[^>]*)?>FinWise<\/h1>/);
     });
   }
 });

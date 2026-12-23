@@ -1,32 +1,61 @@
-# React + TypeScript + Vite
+# FinWise
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Модуль Frontend Hub для учёта личных финансов. Интерфейс реализован на React и
+TypeScript, маршрутизация — на React Router, сборка — на Vite. Для форм, диалогов
+и карточек используются компоненты общего пакета `ui`.
 
-Currently, two official plugins are available:
+## Разделы
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Маршрут относительно корня FinWise | Возможности                                                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `/`                                | Баланс активных счетов, доходы и расходы, диаграмма категорий, последние операции и активные цели                         |
+| `/transactions`                    | Добавление, редактирование и удаление доходов и расходов, поиск, фильтры, итоги по найденным операциям, история переводов |
+| `/accounts`                        | Добавление, изменение, скрытие и удаление счетов, переводы между активными счетами                                        |
+| `/categories`                      | Добавление, изменение цвета, скрытие и удаление категорий доходов и расходов                                              |
+| `/goals`                           | Добавление, изменение, пополнение, завершение и удаление целей, сроки, фильтрация по статусу                              |
+| `/settings`                        | Локальный профиль с никнеймом, именем, фамилией и электронной почтой                                                      |
 
-## React Compiler
+## Запуск
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Из корня Frontend Hub:
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+При стандартном порте Vite панель доступна по адресу
+[localhost:5173/projects/finwise/app](http://localhost:5173/projects/finwise/app),
+история операций — по адресу
+[localhost:5173/projects/finwise/app/transactions](http://localhost:5173/projects/finwise/app/transactions).
+
+Для самостоятельного запуска используется `pnpm --filter finwise dev`.
+Панель доступна по адресу `/`, история операций — по адресу `/transactions`.
+Оба режима используют маршруты из `src/index.ts` и компоненты общего пакета `ui`.
+
+## Данные
+
+Для запуска достаточно фронтенда. Профиль без пароля и финансовые данные
+хранятся в `localStorage` по адресу, с которого открыт модуль. При первом запуске
+используется демонстрационный набор, а локальные операции из предыдущих версий
+FinWise включаются автоматически. Запуск на другом порту или в другом браузере
+использует собственное хранилище.
+
+Деньги хранятся в копейках. Доходы и расходы изменяют остаток выбранного счёта.
+Перевод отображается одной строкой в истории, изменяет оба остатка и сохраняет
+общую сумму средств на счетах. Доходы и расходы учитываются отдельно от переводов.
+Пополнение цели меняет её прогресс и сохраняет остатки счетов. При удалении
+категории привязанные операции остаются без категории. При удалении счёта
+удаляется связанная история и сохраняются остатки остальных счетов.
+
+## Проверки
+
+```bash
+pnpm --filter finwise test
+pnpm --filter shell test
+pnpm --filter finwise build
+```
+
+Тесты FinWise проверяют расчёты, ограничения по остаткам, переводы, цели, фильтры
+и миграцию локальных данных. Тесты Shell проверяют открытие разделов модуля и
+обработку неизвестных адресов.
