@@ -16,9 +16,10 @@ import { MemberAvatar } from './MemberAvatar';
 
 export interface MemberCardProps {
   member: Member;
+  level?: 2 | 3;
 }
 
-export function MemberCard({ member }: MemberCardProps) {
+export function MemberCard({ member, level = 3 }: MemberCardProps) {
   return (
     <Card className="member-card" interactive padding="md">
       <CardHeader>
@@ -26,7 +27,7 @@ export function MemberCard({ member }: MemberCardProps) {
         <Badge>{member.role}</Badge>
       </CardHeader>
       <CardBody>
-        <Heading level={3} size="h3">
+        <Heading level={level} size="h3">
           {member.name}
         </Heading>
         <Text size="sm" tone="muted">
@@ -41,11 +42,17 @@ export function MemberCard({ member }: MemberCardProps) {
         </Stack>
       </CardBody>
       <CardFooter>
-        <LinkButton size="sm" to={`/members/${member.id}`} variant="secondary">
+        <LinkButton
+          aria-label={`Профиль · ${member.name}`}
+          size="sm"
+          to={`/members/${member.id}`}
+          variant="secondary"
+        >
           Профиль
         </LinkButton>
         <LinkButton
           size="sm"
+          aria-label={`Проект · ${member.name}`}
           to={`/projects/${member.projectId}`}
           variant="ghost"
         >
