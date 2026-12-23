@@ -570,9 +570,16 @@ code {
 
 /* ---------- Lists ---------- */
 
-.package-list {
-  display: grid;
-  gap: var(--fh-space-2);
+.feature-grid .fh-card-body {
+  padding-block: 0;
+}
+.package-list,
+.package-list dd {
+  margin: 0;
+}
+.package-row__name code {
+  font-size: var(--fh-font-size-sm);
+  color: var(--fh-color-text-muted);
 }
 
 .package-row {
@@ -583,8 +590,14 @@ code {
   padding: var(--fh-space-3) 0;
 }
 
-.package-row:last-child {
+.package-row:first-child,
+.command-row:first-child {
+  padding-top: 0;
+}
+.package-row:last-child,
+.command-row:last-child {
   border-bottom: 0;
+  padding-bottom: 0;
 }
 
 .package-row__name {
@@ -592,6 +605,9 @@ code {
   gap: 2px;
 }
 
+.fh-badge + .check-list {
+  margin-top: var(--fh-space-4);
+}
 .check-list {
   display: grid;
   gap: var(--fh-space-3);
@@ -632,25 +648,29 @@ code {
   padding: var(--fh-space-3) 0;
 }
 
-.command-row:last-child {
-  border-bottom: 0;
+@media (max-width: 640px) {
+  .command-row {
+    flex-direction: column;
+    align-items: start;
+    gap: var(--fh-space-2);
+  }
+  .package-row {
+    gap: var(--fh-space-2);
+  }
 }
 
 .command-row__code {
   background: var(--fh-color-bg-canvas);
   border: 1px solid var(--fh-color-border-subtle);
   border-radius: var(--fh-radius-sm);
-  color: var(--fh-color-accent-200);
-  font-size: var(--fh-font-size-xs);
-  padding: var(--fh-space-1) var(--fh-space-3);
-}
-
-[data-theme='light'] .command-row__code {
-  color: var(--fh-color-accent-700);
+  color: var(--fh-color-on-highlight);
+  font-size: var(--fh-font-size-sm);
+  padding: var(--fh-space-2) var(--fh-space-3);
+  user-select: all;
 }
 
 .text-link {
-  color: var(--fh-color-accent-200);
+  color: var(--fh-color-on-highlight);
   font-size: var(--fh-font-size-sm);
   font-weight: 600;
   text-decoration: none;
@@ -658,10 +678,6 @@ code {
 
 .text-link:hover {
   text-decoration: underline;
-}
-
-[data-theme='light'] .text-link {
-  color: var(--fh-color-accent-700);
 }
 
 /* ---------- States ---------- */
@@ -704,6 +720,9 @@ code {
   min-height: 40vh;
 }
 
+.not-found .fh-heading {
+  font-size: clamp(1.625rem, 4.5vw, 3.5rem);
+}
 .not-found {
   display: grid;
   gap: var(--fh-space-4);

@@ -18,6 +18,7 @@ export default function ProjectPage() {
     return (
       <div className="page">
         <EmptyState
+          level={1}
           action={<LinkButton to="/projects">К каталогу проектов</LinkButton>}
           description="Возможно, ссылка устарела или проект ещё не подключён."
           title="Проект не найден"

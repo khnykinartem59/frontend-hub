@@ -18,6 +18,7 @@ export default function MemberPage() {
     return (
       <div className="page">
         <EmptyState
+          level={1}
           action={<LinkButton to="/members">К списку участников</LinkButton>}
           description="Возможно, ссылка устарела или участник ещё не добавлен."
           title="Участник не найден"
