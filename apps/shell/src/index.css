@@ -702,18 +702,20 @@ code {
   }
 
   .shell-header__inner {
-    padding-inline: var(--fh-space-4);
+    padding-inline: var(--fh-space-3);
     gap: var(--fh-space-2);
   }
 
-  .shell-header .fh-button {
+  .shell-header :is(.shell-header__menu, .shell-header__actions .fh-button) {
     width: 2.75rem;
     height: 2.75rem;
     min-width: 2.75rem;
     padding-inline: 0;
   }
 
-  .shell-header .fh-button > span:not(.fh-button__icon) {
+  .shell-header
+    :is(.shell-header__menu, .shell-header__actions .fh-button)
+    > span:not(.fh-button__icon) {
     display: none;
   }
 

@@ -3,6 +3,8 @@ import { Button, useTheme } from 'ui';
 
 import { MenuIcon, MoonIcon, SunIcon } from '../components/Icons';
 
+import { ProjectSearch } from './ProjectSearch';
+
 export interface HeaderProps {
   onOpenMenu: () => void;
 }
@@ -36,6 +38,7 @@ export function Header({ onOpenMenu }: HeaderProps) {
           <span className="shell-brand__name">Frontend Hub</span>
         </Link>
 
+        <ProjectSearch />
         <div className="shell-header__actions">
           <Button
             aria-label={nextTheme}
