@@ -5,7 +5,12 @@ import { MemberCard } from '../components/MemberCard';
 import { PageHeader } from '../components/PageHeader';
 import { SectionHeading } from '../components/SectionHeading';
 import { members } from '../data/members';
-import { packages, platformPrinciples, platformTech } from '../data/site';
+import {
+  packages,
+  platformPrinciples,
+  platformStats,
+  platformTech,
+} from '../data/site';
 
 export default function AboutPage() {
   return (
@@ -15,6 +20,15 @@ export default function AboutPage() {
         eyebrow="О платформе"
         title="Одна оболочка для четырёх проектов"
       />
+
+      <dl className="platform-stats">
+        {platformStats.map((stat) => (
+          <div key={stat.label}>
+            <dt>{stat.label}</dt>
+            <dd>{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
 
       <section className="page-section">
         <SectionHeading
