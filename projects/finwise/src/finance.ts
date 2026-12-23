@@ -1,45 +1,71 @@
-export const accounts = {
-  card: {
-    name: 'Основная карта',
-    description: 'Банковская карта',
-    openingBalance: 1_760_042,
-  },
-  savings: {
-    name: 'Накопительный',
-    description: 'Сберегательный счёт',
-    openingBalance: 4_550_000,
-  },
-  cash: { name: 'Наличные', description: 'Кошелёк', openingBalance: 850_000 },
+export const accountTypes = {
+  cash: 'Наличные',
+  card: 'Банковская карта',
+  other: 'Другой счёт',
 };
 
-export const categories = {
-  food: { name: 'Продукты', color: '#b6ff3b' },
-  home: { name: 'Дом', color: '#7dd3fc' },
-  transport: { name: 'Транспорт', color: '#fda4af' },
-  subscriptions: { name: 'Подписки', color: '#d8d8d8' },
-};
+export interface Account {
+  id: string;
+  name: string;
+  type: keyof typeof accountTypes;
+  openingBalance: number;
+  active: boolean;
+}
 
-type AccountId = keyof typeof accounts;
-type CategoryId = keyof typeof categories;
+export interface Category {
+  id: string;
+  name: string;
+  color: string;
+  active: boolean;
+}
 
-interface TransactionDetails {
+export interface Transaction {
   id: string;
   title: string;
   amount: number;
   date: string;
-  accountId: AccountId;
+  accountId: string;
+  kind: 'income' | 'expense';
+  categoryId: string | null;
 }
 
-export interface Expense extends TransactionDetails {
-  kind: 'expense';
-  categoryId: CategoryId;
+export interface Transfer {
+  id: string;
+  amount: number;
+  date: string;
+  fromId: string;
+  toId: string;
 }
 
-interface Income extends TransactionDetails {
-  kind: 'income';
+export interface Goal {
+  id: string;
+  title: string;
+  target: number;
+  saved: number;
+  deadline: string;
+  done: boolean;
 }
 
-export type Transaction = Expense | Income;
+export interface Profile {
+  username: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+}
+
+export interface Workspace {
+  accounts: Account[];
+  categories: Category[];
+  transactions: Transaction[];
+  transfers: Transfer[];
+  goals: Goal[];
+  profile: Profile;
+}
+
+export type HistoryEntry =
+  Transaction | (Transfer & { kind: 'transfer'; title: string });
+
+export const maximumAmount = 999_999_999_999;
 
 export function localDate(offset = 0) {
   const date = new Date();
@@ -49,57 +75,106 @@ export function localDate(offset = 0) {
   return `${date.getFullYear()}-${month}-${day}`;
 }
 
-export const demoTransactions: Transaction[] = [
-  {
-    id: 'demo-groceries',
-    title: 'Покупки в супермаркете',
-    amount: 584_000,
-    date: localDate(-1),
-    kind: 'expense',
-    accountId: 'card',
-    categoryId: 'food',
-  },
-  {
-    id: 'demo-transport',
-    title: 'Проездной на месяц',
-    amount: 230_000,
-    date: localDate(-2),
-    kind: 'expense',
-    accountId: 'cash',
-    categoryId: 'transport',
-  },
-  {
-    id: 'demo-home',
-    title: 'Товары для дома',
-    amount: 469_000,
-    date: localDate(-3),
-    kind: 'expense',
-    accountId: 'card',
-    categoryId: 'home',
-  },
-  {
-    id: 'demo-subscription',
-    title: 'Подписка на музыку',
-    amount: 92_000,
-    date: localDate(-4),
-    kind: 'expense',
-    accountId: 'card',
-    categoryId: 'subscriptions',
-  },
-  {
-    id: 'demo-salary',
-    title: 'Зарплата',
-    amount: 8_500_000,
-    date: localDate(-6),
-    kind: 'income',
-    accountId: 'card',
-  },
-];
-
-export const demoGoals = [
-  { title: 'Финансовая подушка', saved: 4_550_000, target: 9_000_000 },
-  { title: 'Поездка', saved: 1_800_000, target: 4_000_000 },
-];
+export function createDemoWorkspace(): Workspace {
+  return {
+    accounts: [
+      {
+        id: 'card',
+        name: 'Основная карта',
+        type: 'card',
+        openingBalance: 1_760_042,
+        active: true,
+      },
+      {
+        id: 'savings',
+        name: 'Накопительный',
+        type: 'other',
+        openingBalance: 4_550_000,
+        active: true,
+      },
+      {
+        id: 'cash',
+        name: 'Наличные',
+        type: 'cash',
+        openingBalance: 850_000,
+        active: true,
+      },
+    ],
+    categories: [
+      { id: 'food', name: 'Продукты', color: '#b6ff3b', active: true },
+      { id: 'home', name: 'Дом', color: '#7dd3fc', active: true },
+      { id: 'transport', name: 'Транспорт', color: '#fda4af', active: true },
+      { id: 'subscriptions', name: 'Подписки', color: '#d8d8d8', active: true },
+    ],
+    transactions: [
+      {
+        id: 'demo-groceries',
+        title: 'Покупки в супермаркете',
+        amount: 584_000,
+        date: localDate(-1),
+        kind: 'expense',
+        accountId: 'card',
+        categoryId: 'food',
+      },
+      {
+        id: 'demo-transport',
+        title: 'Проездной на месяц',
+        amount: 230_000,
+        date: localDate(-2),
+        kind: 'expense',
+        accountId: 'cash',
+        categoryId: 'transport',
+      },
+      {
+        id: 'demo-home',
+        title: 'Товары для дома',
+        amount: 469_000,
+        date: localDate(-3),
+        kind: 'expense',
+        accountId: 'card',
+        categoryId: 'home',
+      },
+      {
+        id: 'demo-subscription',
+        title: 'Подписка на музыку',
+        amount: 92_000,
+        date: localDate(-4),
+        kind: 'expense',
+        accountId: 'card',
+        categoryId: 'subscriptions',
+      },
+      {
+        id: 'demo-salary',
+        title: 'Зарплата',
+        amount: 8_500_000,
+        date: localDate(-6),
+        kind: 'income',
+        accountId: 'card',
+        categoryId: null,
+      },
+    ],
+    transfers: [],
+    goals: [
+      {
+        id: 'demo-savings',
+        title: 'Финансовая подушка',
+        saved: 4_550_000,
+        target: 9_000_000,
+        deadline: '',
+        done: false,
+      },
+      {
+        id: 'demo-trip',
+        title: 'Поездка',
+        saved: 1_800_000,
+        target: 4_000_000,
+        deadline: '',
+        done: false,
+      },
+    ],
+    profile: { username: '', firstName: '', lastName: '', email: '' },
+  };
+}
 
 const moneyFormatter = new Intl.NumberFormat('ru-RU', {
   style: 'currency',
@@ -109,6 +184,7 @@ const moneyFormatter = new Intl.NumberFormat('ru-RU', {
 const dateFormatter = new Intl.DateTimeFormat('ru-RU', {
   day: 'numeric',
   month: 'short',
+  year: 'numeric',
 });
 
 export function formatMoney(kopecks: number) {
@@ -119,106 +195,154 @@ export function formatDate(date: string) {
   return dateFormatter.format(new Date(`${date}T12:00:00`));
 }
 
-export function isAccountId(value: string): value is AccountId {
-  return Object.hasOwn(accounts, value);
-}
-
-export function isCategoryId(value: string): value is CategoryId {
-  return Object.hasOwn(categories, value);
-}
-
 export function isTransactionDate(date: string) {
-  return /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date));
-}
-
-const expenseStorageKey = 'finwise.expenses.v1';
-
-function isExpense(value: unknown): value is Expense {
-  if (!value || typeof value !== 'object') return false;
-
-  const expense = value as Partial<Expense>;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+  const parsed = new Date(date);
   return (
-    expense.kind === 'expense' &&
-    typeof expense.id === 'string' &&
-    typeof expense.title === 'string' &&
-    Boolean(expense.title.trim()) &&
-    typeof expense.amount === 'number' &&
-    Number.isSafeInteger(expense.amount) &&
-    expense.amount > 0 &&
-    typeof expense.date === 'string' &&
-    isTransactionDate(expense.date) &&
-    typeof expense.accountId === 'string' &&
-    isAccountId(expense.accountId) &&
-    typeof expense.categoryId === 'string' &&
-    isCategoryId(expense.categoryId)
+    Number.isFinite(parsed.getTime()) &&
+    parsed.toISOString().slice(0, 10) === date
   );
 }
 
-export function loadExpenses(): Expense[] {
-  if (typeof window === 'undefined') return [];
+export function parseTransactionAmount(value: string, minimum = 1) {
+  const match = /^(\d+)(?:[.,](\d{1,2}))?$/.exec(value.trim());
+  if (!match) return null;
+  const amount =
+    Number(match[1]) * 100 + Number((match[2] ?? '').padEnd(2, '0'));
+  return Number.isSafeInteger(amount) &&
+    amount >= minimum &&
+    amount <= maximumAmount
+    ? amount
+    : null;
+}
 
-  try {
-    const stored: unknown = JSON.parse(
-      window.localStorage.getItem(expenseStorageKey) ?? '[]',
-    );
-    return Array.isArray(stored) ? stored.filter(isExpense) : [];
-  } catch {
-    return [];
+export function amountInput(kopecks: number) {
+  return (kopecks / 100).toFixed(2);
+}
+
+export function fieldText(fields: FormData, name: string) {
+  return String(fields.get(name) ?? '').trim();
+}
+
+export function optionsFor(
+  items: { id: string; name: string; active: boolean }[],
+  includedId?: string | null,
+) {
+  return items
+    .filter(({ active, id }) => active || id === includedId)
+    .map(({ id, name, active }) => ({
+      value: id,
+      label: active ? name : `${name} (скрыт)`,
+    }));
+}
+
+export function accountBalances({
+  accounts,
+  transactions,
+  transfers,
+}: Workspace) {
+  const balances = new Map(
+    accounts.map(({ id, openingBalance }) => [id, openingBalance]),
+  );
+  function adjust(id: string, delta: number) {
+    const balance = balances.get(id);
+    if (balance !== undefined) balances.set(id, balance + delta);
   }
-}
-
-export function saveExpenses(expenses: Expense[]) {
-  try {
-    window.localStorage.setItem(expenseStorageKey, JSON.stringify(expenses));
-    return true;
-  } catch {
-    return false;
+  for (const item of transactions) {
+    adjust(item.accountId, item.kind === 'income' ? item.amount : -item.amount);
   }
+  for (const transfer of transfers) {
+    adjust(transfer.fromId, -transfer.amount);
+    adjust(transfer.toId, transfer.amount);
+  }
+  return accounts.map((account) => ({
+    ...account,
+    balance: balances.get(account.id) ?? account.openingBalance,
+  }));
 }
 
-export function summarizeTransactions(transactions: Transaction[]) {
-  const accountBalances = Object.fromEntries(
-    Object.entries(accounts).map(([id, account]) => [
-      id,
-      account.openingBalance,
-    ]),
-  );
-  const categoryTotals = Object.fromEntries(
-    Object.keys(categories).map((id) => [id, 0]),
-  );
+export function transactionTotals(entries: HistoryEntry[]) {
   let income = 0;
   let expenses = 0;
+  for (const entry of entries) {
+    if (entry.kind === 'income') income += entry.amount;
+    if (entry.kind === 'expense') expenses += entry.amount;
+  }
+  return { income, expenses };
+}
 
-  for (const transaction of transactions) {
-    if (transaction.kind === 'income') {
-      income += transaction.amount;
-      accountBalances[transaction.accountId] += transaction.amount;
-    } else {
-      expenses += transaction.amount;
-      accountBalances[transaction.accountId] -= transaction.amount;
-      categoryTotals[transaction.categoryId] += transaction.amount;
+export function summarizeWorkspace(workspace: Workspace) {
+  const accounts = accountBalances(workspace).filter(({ active }) => active);
+  const { income, expenses } = transactionTotals(workspace.transactions);
+  const categoryTotals = new Map<string | null, number>();
+  for (const entry of workspace.transactions) {
+    if (entry.kind === 'expense') {
+      categoryTotals.set(
+        entry.categoryId,
+        (categoryTotals.get(entry.categoryId) ?? 0) + entry.amount,
+      );
     }
   }
-
   return {
-    balance: Object.values(accountBalances).reduce(
-      (sum, amount) => sum + amount,
-      0,
-    ),
+    accounts,
+    balance: accounts.reduce((sum, account) => sum + account.balance, 0),
     income,
     expenses,
-    accounts: Object.entries(accounts).map(([id, account]) => ({
-      id,
-      ...account,
-      balance: accountBalances[id],
-    })),
-    categories: Object.entries(categories)
-      .map(([id, category]) => ({
-        id,
-        ...category,
-        amount: categoryTotals[id],
-      }))
-      .filter(({ amount }) => amount > 0)
+    categories: [...categoryTotals]
+      .map(([id, amount]) => {
+        const category = workspace.categories.find((item) => item.id === id);
+        return {
+          id,
+          amount,
+          name: category?.name ?? 'Без категории',
+          color: category?.color ?? '#999999',
+        };
+      })
       .sort((a, b) => b.amount - a.amount),
   };
+}
+
+export function buildHistory({
+  accounts,
+  transactions,
+  transfers,
+}: Workspace): HistoryEntry[] {
+  const names = new Map(accounts.map(({ id, name }) => [id, name]));
+  const movements = transfers.map((item) => ({
+    ...item,
+    kind: 'transfer' as const,
+    title: `${names.get(item.fromId) ?? 'Счёт'} → ${names.get(item.toId) ?? 'Счёт'}`,
+  }));
+  return [...movements, ...transactions].sort((a, b) =>
+    b.date.localeCompare(a.date),
+  );
+}
+
+export interface TransactionFilters {
+  query: string;
+  kind: string;
+  accountId: string;
+  categoryId: string;
+}
+
+export function filterTransactions(
+  entries: HistoryEntry[],
+  { query, kind, accountId, categoryId }: TransactionFilters,
+) {
+  const search = query.trim().toLocaleLowerCase('ru');
+  return entries.filter((entry) => {
+    if (kind && entry.kind !== kind) return false;
+    if (search && !entry.title.toLocaleLowerCase('ru').includes(search))
+      return false;
+    if (entry.kind === 'transfer') {
+      return (
+        !categoryId &&
+        (!accountId || entry.fromId === accountId || entry.toId === accountId)
+      );
+    }
+    return (
+      (!accountId || entry.accountId === accountId) &&
+      (!categoryId || entry.categoryId === categoryId)
+    );
+  });
 }
