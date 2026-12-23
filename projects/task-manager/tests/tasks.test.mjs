@@ -7,7 +7,7 @@ const server = await createServer({
   server: { middlewareMode: true, hmr: false, watch: null },
 });
 after(() => server.close());
-const { createTask, moveTask, renameTask } =
+const { createTask, deleteTask, moveTask, renameTask } =
   await server.ssrLoadModule('/src/tasks.ts');
 
 test('новая задача получает название без пробелов по краям и начальный статус', () => {
@@ -38,4 +38,12 @@ test('переименование сохраняет статус и не за�
     first,
     { ...second, title: 'Отчёт' },
   ]);
+});
+
+test('удаление по идентификатору оставляет одноимённую карточку', () => {
+  const first = createTask('Тест');
+  const second = createTask('Тест');
+  const remaining = deleteTask([first, second], first.id);
+  assert.deepEqual(remaining, [second]);
+  assert.deepEqual(deleteTask(remaining, second.id), []);
 });

@@ -4,6 +4,7 @@ import { Badge, Button, Card, Heading, Input, Modal, Select, Text } from 'ui';
 import {
   columns,
   createTask,
+  deleteTask,
   moveTask,
   renameTask,
   type Status,
@@ -17,8 +18,9 @@ const dragType = 'application/x-task-manager-id';
 export function App() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [title, setTitle] = useState('');
-
   const [editing, setEditing] = useState<Task | null>(null);
+
+  const [deleting, setDeleting] = useState<Task | null>(null);
 
   function move(id: string, status: Status) {
     setTasks((current) => moveTask(current, id, status));
@@ -108,6 +110,13 @@ export function App() {
                     >
                       Изменить
                     </Button>
+                    <Button
+                      size="sm"
+                      variant="danger"
+                      onClick={() => setDeleting(task)}
+                    >
+                      Удалить
+                    </Button>
                   </div>
                 </Card>
               ))}
@@ -147,6 +156,31 @@ export function App() {
               </Button>
             </div>
           </form>
+        )}
+      </Modal>
+      <Modal
+        open={deleting !== null}
+        onClose={() => setDeleting(null)}
+        title="Удалить задачу?"
+      >
+        {deleting && (
+          <div className="task-editor">
+            <Text>{deleting.title}</Text>
+            <div className="task-actions">
+              <Button variant="secondary" onClick={() => setDeleting(null)}>
+                Отмена
+              </Button>
+              <Button
+                variant="danger"
+                onClick={() => {
+                  setTasks((current) => deleteTask(current, deleting.id));
+                  setDeleting(null);
+                }}
+              >
+                Удалить
+              </Button>
+            </div>
+          </div>
         )}
       </Modal>
     </div>
