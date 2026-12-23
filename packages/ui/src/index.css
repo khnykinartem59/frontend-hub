@@ -44,9 +44,13 @@ select {
   height: 24rem;
   pointer-events: none;
   position: absolute;
-  right: -9rem;
+  right: -13rem;
   top: -13rem;
   width: 24rem;
+}
+.showcase-hero > div {
+  position: relative;
+  z-index: 1;
 }
 .showcase-hero__title {
   margin-top: var(--fh-space-6);
@@ -107,6 +111,9 @@ select {
   display: grid;
   gap: var(--fh-space-4);
 }
+.showcase .fh-stack > .fh-spinner {
+  margin-inline: var(--fh-space-2);
+}
 .showcase-divider {
   margin-block: var(--fh-space-6);
 }
@@ -144,6 +151,10 @@ select {
 @media (max-width: 640px) {
   .showcase .fh-heading--display {
     font-size: clamp(1.6rem, 7vw, 2.4rem);
+  }
+  .showcase .fh-stack {
+    min-width: 0;
+    flex-wrap: wrap;
   }
   .showcase .fh-button,
   .showcase .fh-segment {

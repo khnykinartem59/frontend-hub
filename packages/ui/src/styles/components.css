@@ -114,6 +114,11 @@
   height: 2.25rem;
   width: 2.25rem;
 }
+@media (prefers-reduced-motion: reduce) {
+  .fh-spinner {
+    animation: none;
+  }
+}
 @keyframes fh-spin {
   to {
     transform: rotate(360deg);
