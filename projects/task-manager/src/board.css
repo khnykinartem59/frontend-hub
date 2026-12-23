@@ -1,0 +1,67 @@
+.task-manager {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--fh-space-6);
+  min-width: 0;
+  font-family: var(--fh-font-sans);
+}
+
+.task-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--fh-space-4);
+}
+
+.task-column {
+  --marker: var(--fh-color-info);
+  display: grid;
+  align-content: start;
+  gap: var(--fh-space-3);
+  padding: var(--fh-space-4);
+  border: 1px solid var(--fh-color-border-subtle);
+  border-radius: var(--fh-radius-lg);
+  background: var(--fh-color-bg-surface);
+}
+
+.task-column[data-status='doing'] {
+  --marker: var(--fh-color-warning);
+}
+
+.task-column[data-status='done'] {
+  --marker: var(--fh-color-success);
+}
+
+.task-column > header {
+  display: flex;
+  align-items: center;
+  gap: var(--fh-space-2);
+}
+
+.task-column > header::before {
+  content: '';
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--marker);
+}
+
+.task-column h2 {
+  flex: 1;
+  font-size: var(--fh-font-size-md);
+}
+
+.task-empty {
+  padding: var(--fh-space-8) var(--fh-space-2);
+  border: 1px dashed var(--fh-color-border-default);
+  border-radius: var(--fh-radius-md);
+  text-align: center;
+}
+
+@container (max-width: 47rem) {
+  .task-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .task-empty {
+    padding-block: var(--fh-space-4);
+  }
+}
