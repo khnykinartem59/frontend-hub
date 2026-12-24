@@ -1,3 +1,4 @@
+import finwiseCover from 'finwise/cover.png';
 import orbitaCover from 'orbita/cover.png';
 
 export type ProjectAccent = 'peach' | 'lavender' | 'pink' | 'violet';
@@ -30,6 +31,7 @@ export const projects: Project[] = [
     author: 'Ксения Тюнякина',
     authorId: 'integration',
     category: 'Финансы',
+    cover: finwiseCover,
     tech: ['React', 'TypeScript', 'Vite', 'Charts'],
     status: 'ready',
     accent: 'peach',
