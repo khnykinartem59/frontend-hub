@@ -64,9 +64,9 @@ export function Telemetry({
         </div>
         {path.length ? (
           <>
-            <div className="ob-route-line" aria-label="Путь сигнала">
+            <ol className="ob-route-line" aria-label="Путь сигнала">
               {path.map((n, i) => (
-                <span key={n}>
+                <li key={n}>
                   {i !== 0 && <ArrowRight />}
                   {i === 0 ? (
                     <SatelliteDish />
@@ -74,9 +74,9 @@ export function Telemetry({
                     <RadioTower />
                   ) : null}
                   {nodeName(n)}
-                </span>
+                </li>
               ))}
-            </div>
+            </ol>
             <dl>
               <div>
                 <dt>Длина пути</dt>

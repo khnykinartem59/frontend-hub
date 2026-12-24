@@ -9,6 +9,6 @@ export const manifest = {
   title: 'Орбита',
   description: 'Симулятор спутниковой связи в Арктике.',
   author: 'Ульяна Усачева',
-  tech: ['React', 'TypeScript', 'Canvas', 'Vite'],
+  tech: ['React', 'TypeScript', 'Canvas 2D', 'Vite'],
   routes: [{ index: true, element: createElement(App) }],
 } satisfies ModuleManifest;

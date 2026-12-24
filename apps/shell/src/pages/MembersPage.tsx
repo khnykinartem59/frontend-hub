@@ -7,7 +7,7 @@ export default function MembersPage() {
   return (
     <div className="page">
       <PageHeader
-        description="Четыре разработчика, которые спроектировали и собрали платформу, а затем встроили в неё собственные проекты."
+        description="Познакомьтесь с разработчиками, их вкладом в платформу и личными проектами."
         eyebrow="Команда"
         title="Участники"
       />
@@ -20,7 +20,7 @@ export default function MembersPage() {
       ) : (
         <div className="member-grid">
           {members.map((member) => (
-            <MemberCard key={member.id} member={member} />
+            <MemberCard level={2} key={member.id} member={member} />
           ))}
         </div>
       )}

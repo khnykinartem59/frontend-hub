@@ -31,8 +31,8 @@
   --o-chosen: #3d4caa;
   --o-hover: #5161ac12;
   --o-on: #495bf51a;
-  --o-ok: #137962;
-  --o-chart: #27b899;
+  --o-ok: #09614e;
+  --o-chart: #0b8b78;
   --o-stop: #ba304d;
   --o-mark: #844701;
   --o-shadow: var(--fh-shadow-sm);
@@ -387,8 +387,12 @@
   gap: 12px;
   flex: 1;
 }
+.ob-route-line {
+  margin: 0;
+  padding: 0;
+}
 .ob-route-line,
-.ob-route-line span {
+.ob-route-line li {
   display: flex;
   align-items: center;
   gap: 5px;
@@ -473,6 +477,7 @@
   margin-left: auto;
 }
 .ob-chart {
+  --row: 26px;
   display: grid;
   grid-template-columns: 46px minmax(0, 1fr);
   margin-top: 11px;
@@ -488,7 +493,7 @@
   color: var(--o-note);
   justify-content: flex-start;
   font-size: 0.75rem;
-  height: 20px;
+  height: var(--row);
 }
 .orbita .ob-names .fh-button[aria-pressed='true'] {
   color: var(--o-ink);
@@ -499,6 +504,9 @@
   min-width: 0;
 }
 .ob-tracks svg {
+  height: 100%;
+  position: absolute;
+  inset: 0;
   display: block;
 }
 .ob-tracks rect:not([rx]) {
@@ -536,12 +544,12 @@
 .ob-tracks input::-webkit-slider-thumb {
   width: 1px;
   appearance: none;
-  height: 60px;
+  height: calc(3 * var(--row));
 }
 .ob-tracks input::-moz-range-thumb {
   width: 1px;
   border: none;
-  height: 60px;
+  height: calc(3 * var(--row));
 }
 .ob-tracks:has(input:focus-visible) {
   outline: 2px solid var(--o-chosen);
@@ -551,9 +559,9 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 60px;
+  top: 100%;
   color: var(--o-note);
-  font-size: 0.69rem;
+  font-size: 0.75rem;
 }
 .orbita .ob-hours .fh-button {
   position: absolute;
@@ -573,6 +581,118 @@
   right: 0;
   line-height: 24px;
 }
+.orbita .fh-modal__panel {
+  max-height: min(86dvh, 48rem);
+  display: flex;
+  flex-direction: column;
+  background: var(--o-surface);
+  color: var(--o-ink);
+  border-color: var(--o-line);
+}
+.ob-modal .fh-modal__content {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.ob-modal .fh-modal__description {
+  color: var(--o-note);
+}
+.ob-modal .fh-modal__footer {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ob-form {
+  display: grid;
+  gap: 14px;
+  font-weight: 600;
+}
+.ob-form .fh-segment {
+  flex: 1;
+}
+.ob-form .fh-segmented-control {
+  width: 100%;
+}
+.ob-params {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ob-modal summary {
+  cursor: pointer;
+  color: var(--o-chosen);
+  font-weight: 700;
+}
+.ob-modal .ob-failures {
+  display: grid;
+  margin-top: 12px;
+  gap: 4px;
+  grid-template-columns: repeat(auto-fit, minmax(46px, 1fr));
+}
+.orbita .ob-failures .fh-segment--active {
+  color: #391323;
+  background: #ff94a5;
+}
+.orbita .ob-compare {
+  max-width: min(94vw, 630px);
+}
+.ob-compare table {
+  margin-top: 14px;
+  width: 100%;
+  font-size: 0.825rem;
+  border-collapse: collapse;
+}
+.ob-compare :is(th, td) {
+  padding: 0.65rem 0.24rem;
+  text-align: right;
+  border-bottom: 1px solid var(--o-line);
+}
+.ob-compare th:first-child {
+  text-align: left;
+}
+.ob-compare td {
+  color: var(--o-ok);
+  font-weight: 750;
+  white-space: nowrap;
+}
+.ob-compare .ob-low {
+  color: var(--o-stop);
+}
+.ob-compare tr:first-child td {
+  background: var(--o-hover);
+}
+.ob-compare p {
+  line-height: 1.65;
+}
+.ob-calculating {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 200px;
+}
+.ob-matrix {
+  display: grid;
+  grid-template-columns: auto repeat(4, minmax(0, 1fr));
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  font-size: 0.8rem;
+}
+.ob-cell {
+  display: contents;
+}
+.orbita .ob-cell .fh-button {
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+}
+.orbita .ob-cell .fh-button[data-target='true'] {
+  color: var(--o-ok);
+  background: color-mix(in srgb, var(--o-ok) 14%, transparent);
+}
+.orbita .ob-cell .fh-button[aria-pressed='true'] {
+  border-color: var(--o-chosen);
+  box-shadow: inset 0 0 0 1px var(--o-chosen);
+}
+
 @container (max-width: 830px) {
   .ob-head {
     padding: 12px 14px;

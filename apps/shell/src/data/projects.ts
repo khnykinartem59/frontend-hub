@@ -16,6 +16,7 @@ export interface Project {
   status: ProjectStatus;
   tagline: string;
   tech: string[];
+  technologyDescription?: string;
   title: string;
 }
 
@@ -55,13 +56,15 @@ export const projects: Project[] = [
     title: 'Орбита',
     tagline: 'Проследите путь сигнала через спутники над Арктикой.',
     description:
-      'Вращайте Землю, меняйте состав группировки и отключайте спутники. Узнайте, когда три северных терминала теряют связь с Мурманском и как сократить перерывы.',
+      '«Орбита» — интерактивный симулятор спутниковой связи в Арктике. Он показывает маршрут сигнала до Мурманска и позволяет менять состав группировки, дальность и сценарии отказов, чтобы увидеть периоды потери связи.',
+    technologyDescription:
+      'Проект создан на React и TypeScript и собран с Vite. Интерактивная 3D-планета отрисовывается без готового 3D-движка на Canvas 2D: текстуры Земли проецируются на сферу, а спутники, орбиты и маршруты рассчитываются и анимируются в реальном времени.',
     author: 'Ульяна Усачева',
     authorId: 'ui',
     category: 'Космос',
     cover: orbitaCover,
-    tech: ['React', 'TypeScript', 'Canvas', 'Vite'],
-    status: 'in-progress',
+    tech: ['React', 'TypeScript', 'Canvas 2D', 'Vite'],
+    status: 'ready',
     accent: 'violet',
     monogram: 'Ор',
     appRoute: '/projects/orbita/app',

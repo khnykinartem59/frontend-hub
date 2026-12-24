@@ -1,14 +1,15 @@
-import { Badge, Card, Divider, Text } from 'ui';
+import { Badge, Card, Text } from 'ui';
 
+import { PackageList } from '../components/PackageList';
 import { PageHeader } from '../components/PageHeader';
 import { SectionHeading } from '../components/SectionHeading';
-import { commands, contractRules, gitWorkflow, packages } from '../data/site';
+import { commands, contractRules, gitWorkflow } from '../data/site';
 
 export default function DocsPage() {
   return (
     <div className="page">
       <PageHeader
-        description="Архитектура monorepo, контракт подключения модулей, команды запуска и правила совместной работы."
+        description="Здесь собраны правила подключения проектов, команды для локального запуска и порядок проверки изменений."
         eyebrow="Документация"
         title="Как устроена платформа"
       />
@@ -18,23 +19,7 @@ export default function DocsPage() {
           description="Корень репозитория — pnpm workspace, в котором живут оболочка, общие пакеты и четыре проекта."
           title="Структура monorepo"
         />
-        <Card padding="md">
-          <div className="package-list">
-            {packages.map((item) => (
-              <div className="package-row" key={item.path}>
-                <div className="package-row__name">
-                  <Text weight="semibold">{item.name}</Text>
-                  <Text size="xs" tone="muted">
-                    {item.path}
-                  </Text>
-                </div>
-                <Text size="sm" tone="secondary">
-                  {item.purpose}
-                </Text>
-              </div>
-            ))}
-          </div>
-        </Card>
+        <PackageList />
       </section>
 
       <section className="page-section">
@@ -44,7 +29,7 @@ export default function DocsPage() {
         />
         <Card padding="md">
           <Badge tone="accent">app-contract</Badge>
-          <Divider />
+
           <ul className="check-list">
             {contractRules.map((rule) => (
               <li key={rule}>
@@ -59,12 +44,20 @@ export default function DocsPage() {
 
       <section className="page-section">
         <SectionHeading
-          description="Все команды запускаются из корня репозитория."
+          description="Установите зависимости, затем запустите приложение. Выполняйте команды из корня репозитория."
           title="Команды"
         />
         <Card padding="md">
           <div className="command-list">
-            {commands.map((item) => (
+            {[
+              ...commands,
+              {
+                title: 'Полная проверка',
+                command: 'pnpm check',
+                description:
+                  'Проверяет типы, правила ESLint и форматирование, запускает тесты и сборку.',
+              },
+            ].map((item) => (
               <div className="command-row" key={item.command}>
                 <div>
                   <Text weight="semibold">{item.title}</Text>
@@ -81,7 +74,7 @@ export default function DocsPage() {
 
       <section className="page-section">
         <SectionHeading
-          description="Изменения проходят ревью и попадают в основную ветку только собираемыми."
+          description="Открывайте небольшие PR из своей ветки в dev. Укажите, что изменилось и как это проверить. Попросите другого участника провести ревью."
           title="Git и code review"
         />
         <Card padding="md">
