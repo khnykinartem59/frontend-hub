@@ -61,7 +61,7 @@ export const projects: Project[] = [
     category: 'Космос',
     cover: orbitaCover,
     tech: ['React', 'TypeScript', 'Canvas', 'Vite'],
-    status: 'in-progress',
+    status: 'ready',
     accent: 'violet',
     monogram: 'Ор',
     appRoute: '/projects/orbita/app',
