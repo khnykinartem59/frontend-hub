@@ -1,7 +1,7 @@
 .fh-button {
   align-items: center;
   border: 1px solid transparent;
-  border-radius: var(--fh-radius-pill);
+  border-radius: var(--fh-radius-sm);
   cursor: pointer;
   display: inline-flex;
   font: 600 var(--fh-font-size-sm) / 1 var(--fh-font-sans);
@@ -11,10 +11,9 @@
   padding-inline: var(--fh-space-5);
   position: relative;
   transition:
-    background var(--fh-duration-normal) var(--fh-ease-standard),
+    background-color var(--fh-duration-fast) var(--fh-ease-standard),
     border-color var(--fh-duration-normal) var(--fh-ease-standard),
     box-shadow var(--fh-duration-normal) var(--fh-ease-standard),
-    color var(--fh-duration-normal) var(--fh-ease-standard),
     transform var(--fh-duration-fast) var(--fh-ease-standard);
 }
 
@@ -29,7 +28,7 @@
 .fh-button:focus-visible,
 .fh-segment:focus-visible,
 .fh-nav-item:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--fh-color-focus) 58%, transparent);
+  outline: 2px solid var(--fh-color-focus);
   outline-offset: 3px;
 }
 
@@ -45,7 +44,7 @@
 }
 
 .fh-button--primary:hover:not(:disabled) {
-  box-shadow: 0 14px 36px rgba(170, 96, 255, 0.4);
+  box-shadow: var(--fh-shadow-md);
 }
 
 .fh-button--secondary {
@@ -69,7 +68,7 @@
 .fh-button--danger {
   background: color-mix(
     in srgb,
-    var(--fh-color-danger) 18%,
+    var(--fh-color-danger) 8%,
     var(--fh-color-bg-surface)
   );
   border-color: color-mix(in srgb, var(--fh-color-danger) 52%, transparent);
@@ -115,6 +114,11 @@
   height: 2.25rem;
   width: 2.25rem;
 }
+@media (prefers-reduced-motion: reduce) {
+  .fh-spinner {
+    animation: none;
+  }
+}
 @keyframes fh-spin {
   to {
     transform: rotate(360deg);
@@ -140,8 +144,8 @@
 .fh-input-shell,
 .fh-select-shell {
   align-items: center;
-  background: color-mix(in srgb, var(--fh-color-bg-surface) 84%, transparent);
-  border: 1px solid var(--fh-color-border-default);
+  background: var(--fh-color-bg-surface);
+  border: 1px solid var(--fh-color-border-strong);
   border-radius: var(--fh-radius-md);
   display: flex;
   min-height: var(--fh-control-height-md);
@@ -153,7 +157,7 @@
 }
 .fh-input-shell:hover,
 .fh-select-shell:hover {
-  border-color: var(--fh-color-border-strong);
+  border-color: var(--fh-color-text-secondary);
 }
 .fh-input-shell:focus-within,
 .fh-select-shell:focus-within {
@@ -257,7 +261,7 @@
   transform: rotate(45deg) translate(-1px, -1px) scale(1);
 }
 .fh-checkbox__input:focus-visible + .fh-checkbox__control {
-  outline: 3px solid color-mix(in srgb, var(--fh-color-focus) 45%, transparent);
+  outline: 2px solid var(--fh-color-focus);
   outline-offset: 3px;
 }
 .fh-checkbox__input:disabled ~ * {
@@ -284,21 +288,21 @@
   border-radius: var(--fh-radius-pill);
   color: var(--fh-color-text-secondary);
   display: inline-flex;
-  font: 600 var(--fh-font-size-xs) / 1 var(--fh-font-sans);
+  font: 600 var(--fh-font-size-xs) / 1.25 var(--fh-font-sans);
   gap: var(--fh-space-2);
-  min-height: 1.65rem;
-  padding: 0 var(--fh-space-3);
+  min-height: 1.55rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 2px var(--fh-space-2);
 }
 .fh-badge--accent {
-  background: color-mix(
-    in srgb,
-    var(--fh-color-accent-500) 22%,
-    var(--fh-color-bg-surface)
-  );
-  color: var(--fh-color-accent-200);
+  background: var(--fh-color-highlight);
+  border-color: transparent;
+  color: var(--fh-color-on-highlight);
 }
-[data-theme='light'] .fh-badge--accent {
-  color: var(--fh-color-accent-700);
+.fh-badge:is(.fh-badge--success, .fh-badge--warning, .fh-badge--danger) {
+  background: color-mix(in srgb, currentColor 8%, var(--fh-color-bg-surface));
+  border-color: transparent;
 }
 .fh-badge--success {
   color: var(--fh-color-success);
@@ -367,6 +371,7 @@
   width: 100%;
 }
 .fh-card-header {
+  flex-wrap: wrap;
   align-items: flex-start;
   display: flex;
   gap: var(--fh-space-4);
@@ -378,6 +383,7 @@
   padding-block: var(--fh-space-4);
 }
 .fh-card-footer {
+  flex-wrap: wrap;
   align-items: center;
   display: flex;
   gap: var(--fh-space-3);
@@ -434,10 +440,7 @@
   color: var(--fh-color-text-muted);
 }
 .fh-text--accent {
-  color: var(--fh-color-accent-200);
-}
-[data-theme='light'] .fh-text--accent {
-  color: var(--fh-color-accent-700);
+  color: var(--fh-color-on-highlight);
 }
 .fh-text--regular {
   font-weight: 400;
@@ -523,17 +526,16 @@
   min-height: var(--fh-control-height-md);
   padding-inline: var(--fh-space-4);
   text-decoration: none;
-  transition: all var(--fh-duration-normal) var(--fh-ease-standard);
+  transition: background-color var(--fh-duration-fast) var(--fh-ease-standard);
 }
-.fh-nav-item:hover {
+.fh-nav-item:hover:not(.fh-nav-item--active) {
   background: var(--fh-color-bg-surface);
   color: var(--fh-color-text-primary);
 }
 .fh-nav-item--active {
-  background: var(--fh-gradient-accent);
-  border-color: rgba(255, 255, 255, 0.25);
-  box-shadow: var(--fh-shadow-accent);
-  color: var(--fh-color-text-inverse);
+  background: var(--fh-color-highlight);
+  color: var(--fh-color-on-highlight);
+  font-weight: 650;
 }
 .fh-nav-item__icon {
   align-items: center;
@@ -554,9 +556,9 @@
   font: 500 var(--fh-font-size-sm) / 1 var(--fh-font-sans);
   min-height: 2.4rem;
   padding-inline: var(--fh-space-5);
-  transition: all var(--fh-duration-normal) var(--fh-ease-standard);
+  transition: border-color var(--fh-duration-fast) var(--fh-ease-standard);
 }
-.fh-segment:hover {
+.fh-segment:hover:not(.fh-segment--active) {
   background: var(--fh-color-bg-surface);
   border-color: var(--fh-color-border-strong);
   color: var(--fh-color-text-primary);
@@ -632,8 +634,16 @@
   .fh-container {
     padding-inline: var(--fh-space-4);
   }
+  .fh-card--padding-md {
+    padding: var(--fh-space-4);
+  }
   .fh-card--padding-lg {
     padding: var(--fh-space-6);
+  }
+  .fh-button--sm,
+  .fh-segment {
+    height: var(--fh-control-height-md);
+    padding-inline: var(--fh-space-3);
   }
   .fh-segmented-control {
     align-items: stretch;
@@ -641,11 +651,11 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
   }
-  .fh-segment {
-    padding-inline: var(--fh-space-3);
-  }
   .fh-modal {
     max-width: calc(100vw - 2rem);
+  }
+  .fh-modal__footer {
+    flex-wrap: wrap;
   }
   .fh-modal__header {
     align-items: stretch;

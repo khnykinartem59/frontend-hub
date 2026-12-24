@@ -1,3 +1,5 @@
+import orbitaCover from 'orbita/cover.png';
+
 export type ProjectAccent = 'peach' | 'lavender' | 'pink' | 'violet';
 export type ProjectStatus = 'ready' | 'in-progress';
 
@@ -7,12 +9,14 @@ export interface Project {
   author: string;
   authorId: string;
   category: string;
+  cover?: string;
   description: string;
   id: string;
   monogram: string;
   status: ProjectStatus;
   tagline: string;
   tech: string[];
+  technologyDescription?: string;
   title: string;
 }
 
@@ -23,8 +27,8 @@ export const projects: Project[] = [
     tagline: 'Личный финансовый дашборд с бюджетами и целями.',
     description:
       'FinWise помогает вести личный бюджет: учитывает доходы и расходы, показывает динамику накоплений и подсказывает, как достичь финансовой цели быстрее.',
-    author: 'Анна Морозова',
-    authorId: 'infra',
+    author: 'Ксения Тюнякина',
+    authorId: 'integration',
     category: 'Финансы',
     tech: ['React', 'TypeScript', 'Vite', 'Charts'],
     status: 'in-progress',
@@ -38,7 +42,7 @@ export const projects: Project[] = [
     tagline: 'Персональный сайт разработчика с проектами и стеком.',
     description:
       'Портфолио-визитка с историей проектов, навыками, опытом и формой обратной связи. Собирается как самостоятельный модуль платформы.',
-    author: 'Илья Соколов',
+    author: 'Артем Хныкин',
     authorId: 'shell',
     category: 'Портфолио',
     tech: ['React', 'TypeScript', 'CSS', 'Vite'],
@@ -48,19 +52,22 @@ export const projects: Project[] = [
     appRoute: '/projects/portfolio/app',
   },
   {
-    id: 'quiz-platform',
-    title: 'Quiz Platform',
-    tagline: 'Конструктор квизов с прогрессом и результатами.',
+    id: 'orbita',
+    title: 'Орбита',
+    tagline: 'Проследите путь сигнала через спутники над Арктикой.',
     description:
-      'Платформа для прохождения квизов: выбор темы, таймер, подсчёт баллов и разбор ответов. Подключается к оболочке как отдельный модуль.',
-    author: 'Мария Лебедева',
+      '«Орбита» — интерактивный симулятор спутниковой связи в Арктике. Он показывает маршрут сигнала до Мурманска и позволяет менять состав группировки, дальность и сценарии отказов, чтобы увидеть периоды потери связи.',
+    technologyDescription:
+      'Проект создан на React и TypeScript и собран с Vite. Интерактивная 3D-планета отрисовывается без готового 3D-движка на Canvas 2D: текстуры Земли проецируются на сферу, а спутники, орбиты и маршруты рассчитываются и анимируются в реальном времени.',
+    author: 'Ульяна Усачева',
     authorId: 'ui',
-    category: 'Обучение',
-    tech: ['React', 'TypeScript', 'State', 'Vite'],
-    status: 'in-progress',
+    category: 'Космос',
+    cover: orbitaCover,
+    tech: ['React', 'TypeScript', 'Canvas 2D', 'Vite'],
+    status: 'ready',
     accent: 'violet',
-    monogram: 'Qz',
-    appRoute: '/projects/quiz-platform/app',
+    monogram: 'Ор',
+    appRoute: '/projects/orbita/app',
   },
   {
     id: 'task-manager',
@@ -68,8 +75,8 @@ export const projects: Project[] = [
     tagline: 'Канбан-доска для личных задач.',
     description:
       'Создавайте, переименовывайте и удаляйте задачи. Перетаскивайте карточки между колонками или выбирайте статус из списка. Задачи сохраняются в браузере.',
-    author: 'Дмитрий Орлов',
-    authorId: 'integration',
+    author: 'Мария Рязанова',
+    authorId: 'infra',
     category: 'Продуктивность',
     tech: ['React', 'TypeScript', 'DnD', 'Vite'],
     status: 'in-progress',

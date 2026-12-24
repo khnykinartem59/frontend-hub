@@ -12,30 +12,22 @@ import {
 import { type Member } from '../data/members';
 
 import { LinkButton } from './LinkButton';
+import { MemberAvatar } from './MemberAvatar';
 
 export interface MemberCardProps {
   member: Member;
+  level?: 2 | 3;
 }
 
-function getInitials(name: string): string {
-  return name
-    .split(' ')
-    .slice(0, 2)
-    .map((part) => part.charAt(0))
-    .join('');
-}
-
-export function MemberCard({ member }: MemberCardProps) {
+export function MemberCard({ member, level = 3 }: MemberCardProps) {
   return (
     <Card className="member-card" interactive padding="md">
       <CardHeader>
-        <div aria-hidden="true" className="member-card__avatar">
-          {getInitials(member.name)}
-        </div>
+        <MemberAvatar name={member.name} />
         <Badge>{member.role}</Badge>
       </CardHeader>
       <CardBody>
-        <Heading level={3} size="h3">
+        <Heading level={level} size="h3">
           {member.name}
         </Heading>
         <Text size="sm" tone="muted">
@@ -50,11 +42,17 @@ export function MemberCard({ member }: MemberCardProps) {
         </Stack>
       </CardBody>
       <CardFooter>
-        <LinkButton size="sm" to={`/members/${member.id}`} variant="secondary">
+        <LinkButton
+          aria-label={`Профиль · ${member.name}`}
+          size="sm"
+          to={`/members/${member.id}`}
+          variant="secondary"
+        >
           Профиль
         </LinkButton>
         <LinkButton
           size="sm"
+          aria-label={`Проект · ${member.name}`}
           to={`/projects/${member.projectId}`}
           variant="ghost"
         >

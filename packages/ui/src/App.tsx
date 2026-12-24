@@ -35,7 +35,7 @@ const colors = [
 const projectOptions = [
   { label: 'Portfolio', value: 'portfolio' },
   { label: 'FinWise', value: 'finwise' },
-  { label: 'Quiz Platform', value: 'quiz' },
+  { label: 'Орбита', value: 'orbita' },
   { label: 'Task Manager', value: 'tasks' },
 ];
 
@@ -76,7 +76,7 @@ function App() {
           <div>
             <Badge tone="accent">Frontend Hub · UI Kit 1.0</Badge>
             <Heading className="showcase-hero__title" level={1} size="display">
-              Тёмная система с мягким сиянием
+              Компоненты для двух тем
             </Heading>
             <Text className="showcase-hero__copy" size="lg" tone="secondary">
               Общие токены и React-компоненты для Shell и четырёх проектных
@@ -105,7 +105,7 @@ function App() {
         <div className="showcase-content">
           <div id="foundation">
             <DemoSection
-              description="Семантические переменные темы — единственный источник цветов, размеров, теней и скруглений."
+              description="Палитра и типографика меняются вместе с темой платформы."
               title="Основа"
             >
               <div className="token-grid">
@@ -136,7 +136,7 @@ function App() {
                   иерархия.
                 </Text>
                 <Text size="sm" tone="muted">
-                  Inter / system sans · 12–64 px · line-height 1.12–1.55
+                  Inter / system sans · 13–64 px · line-height 1.12–1.55
                 </Text>
               </Card>
             </DemoSection>
@@ -214,7 +214,7 @@ function App() {
 
           <div id="surfaces">
             <DemoSection
-              description="Карточки и навигация повторяют стеклянные поверхности и мягкие контуры референса."
+              description="Сравните оформление статусов и выбранных фильтров в обеих темах."
               title="Карточки и навигация"
             >
               <SegmentedControl label="Статус проекта">

@@ -9,7 +9,7 @@ export const manifest = {
   title: 'Task Manager',
   description:
     'Канбан-доска с переносом задач между колонками и сохранением в браузере.',
-  author: 'Автор проекта Task Manager',
+  author: 'Мария Рязанова',
   tech: ['React', 'TypeScript', 'Vite'],
   routes: [{ index: true, element: createElement(App) }],
 } satisfies ModuleManifest;

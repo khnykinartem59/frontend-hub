@@ -8,7 +8,7 @@ import { renderToReadableStream } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { createServer } from 'vite';
 
-const projectIds = ['finwise', 'portfolio', 'quiz-platform', 'task-manager'];
+const otherProjects = ['finwise', 'portfolio', 'task-manager'];
 
 let server;
 let App;
@@ -49,13 +49,24 @@ async function renderShell(path) {
 test('каталог содержит ссылки на все четыре модуля', async () => {
   const html = await renderShell('/projects');
 
-  for (const id of projectIds) {
+  for (const id of [...otherProjects, 'orbita']) {
     assert.ok(html.includes(`href="/projects/${id}/app"`));
   }
 });
 
 test('индексный маршрут каждого модуля открывается в Shell', async (t) => {
-  for (const id of projectIds) {
+  await t.test('orbita', async () => {
+    const html = await renderShell('/projects/orbita/app');
+
+    assert.match(html, /id="main-content"/);
+    assert.match(html, /<h1[^>]*>Орбита<\/h1>/);
+    assert.match(html, /Состояние сети/);
+    assert.match(html, /Мурманск/);
+    assert.match(html, /96,67 %/);
+    assert.ok(html.includes('href="/projects/orbita"'));
+  });
+
+  for (const id of otherProjects) {
     await t.test(id, async () => {
       const html = await renderShell(`/projects/${id}/app`);
 
@@ -66,9 +77,39 @@ test('индексный маршрут каждого модуля открыв
           assert.ok(html.includes(`aria-label="${column}"`));
         }
       } else {
-        assert.ok(html.includes(`<h1>${id}</h1>`));
+        const heading = id === 'finwise' ? 'FinWise' : id;
+        assert.match(html, new RegExp(`<h1(?:\\s[^>]*)?>${heading}</h1>`));
       }
       assert.ok(html.includes(`href="/projects/${id}"`));
+    });
+  }
+});
+
+test('история FinWise открывается по вложенному адресу и ссылается на панель', async () => {
+  const dashboard = await renderShell('/projects/finwise/app');
+  const history = await renderShell('/projects/finwise/app/transactions');
+
+  assert.ok(dashboard.includes('href="/projects/finwise/app/transactions"'));
+  assert.match(history, /id="main-content"/);
+  assert.match(history, /<h1(?:\s[^>]*)?>История транзакций<\/h1>/);
+  assert.ok(history.includes('href="/projects/finwise/app"'));
+  assert.doesNotMatch(history, /Ошибка 404/);
+});
+
+test('счета, категории, цели и профиль FinWise открываются внутри Shell', async (t) => {
+  for (const [segment, heading] of [
+    ['accounts', 'Счета'],
+    ['categories', 'Категории'],
+    ['goals', 'Финансовые цели'],
+    ['settings', 'Профиль'],
+  ]) {
+    await t.test(segment, async () => {
+      const html = await renderShell(`/projects/finwise/app/${segment}`);
+
+      assert.match(html, /id="main-content"/);
+      assert.match(html, new RegExp(`<h1(?:\\s[^>]*)?>${heading}</h1>`));
+      assert.ok(html.includes('href="/projects/finwise/app"'));
+      assert.ok(html.includes('href="/projects/finwise/app/transactions"'));
     });
   }
 });
@@ -77,13 +118,14 @@ test('неизвестный модуль и неизвестная страни
   for (const path of [
     '/projects/unknown/app',
     '/projects/finwise/app/unknown',
+    '/projects/orbita/app/unknown',
   ]) {
     await t.test(path, async () => {
       const html = await renderShell(path);
 
       assert.match(html, /id="main-content"/);
       assert.match(html, /Ошибка 404/);
-      assert.doesNotMatch(html, /<h1>finwise<\/h1>/);
+      assert.doesNotMatch(html, /<h1(?:\s[^>]*)?>FinWise<\/h1>/);
     });
   }
 });
