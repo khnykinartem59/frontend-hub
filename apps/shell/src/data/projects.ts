@@ -27,8 +27,8 @@ export const projects: Project[] = [
     tagline: 'Личный финансовый дашборд с бюджетами и целями.',
     description:
       'FinWise помогает вести личный бюджет: учитывает доходы и расходы, показывает динамику накоплений и подсказывает, как достичь финансовой цели быстрее.',
-    author: 'Анна Морозова',
-    authorId: 'infra',
+    author: 'Ксения Тюнякина',
+    authorId: 'integration',
     category: 'Финансы',
     tech: ['React', 'TypeScript', 'Vite', 'Charts'],
     status: 'in-progress',
@@ -42,7 +42,7 @@ export const projects: Project[] = [
     tagline: 'Персональный сайт разработчика с проектами и стеком.',
     description:
       'Портфолио-визитка с историей проектов, навыками, опытом и формой обратной связи. Собирается как самостоятельный модуль платформы.',
-    author: 'Илья Соколов',
+    author: 'Артем Хныкин',
     authorId: 'shell',
     category: 'Портфолио',
     tech: ['React', 'TypeScript', 'CSS', 'Vite'],
@@ -75,8 +75,8 @@ export const projects: Project[] = [
     tagline: 'Канбан-доска с задачами, фильтрами и дедлайнами.',
     description:
       'Менеджер задач с доской, приоритетами, дедлайнами и сохранением состояния. Демонстрирует работу с формами и локальным хранилищем.',
-    author: 'Дмитрий Орлов',
-    authorId: 'integration',
+    author: 'Мария Рязанова',
+    authorId: 'infra',
     category: 'Продуктивность',
     tech: ['React', 'TypeScript', 'DnD', 'Vite'],
     status: 'in-progress',

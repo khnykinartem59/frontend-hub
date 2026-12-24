@@ -14,7 +14,7 @@ export const manifest = {
   id: 'finwise',
   title: 'FinWise',
   description: 'Учебный проект для учёта личных финансов.',
-  author: 'Автор проекта FinWise',
+  author: 'Ксения Тюнякина',
   tech: ['React', 'TypeScript', 'Vite'],
   routes: [
     {
