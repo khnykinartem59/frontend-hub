@@ -93,3 +93,15 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.task-editor {
+  overflow-wrap: anywhere;
+  display: grid;
+  gap: var(--fh-space-4);
+}
+
+.task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fh-space-2);
+}
