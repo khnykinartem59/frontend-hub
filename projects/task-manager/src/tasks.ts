@@ -28,3 +28,7 @@ export function renameTask(tasks: Task[], id: string, title: string): Task[] {
     task.id === id ? { ...task, title: name } : task,
   );
 }
+
+export function deleteTask(tasks: Task[], id: string): Task[] {
+  return tasks.filter((task) => task.id !== id);
+}

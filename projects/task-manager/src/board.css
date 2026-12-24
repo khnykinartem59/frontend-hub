@@ -95,6 +95,7 @@
 }
 
 .task-editor {
+  overflow-wrap: anywhere;
   display: grid;
   gap: var(--fh-space-4);
 }

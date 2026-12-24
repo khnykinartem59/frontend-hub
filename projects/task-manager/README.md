@@ -1,32 +1,35 @@
-# React + TypeScript + Vite
+# Task Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Канбан-доска внутри Frontend Hub. У задачи есть название и один из трёх статусов — «К выполнению», «В работе» или «Готово».
 
-Currently, two official plugins are available:
+## Запуск
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Выполняйте команды из корня репозитория. Требования к Node.js и pnpm указаны в [инструкции Frontend Hub](../../readme.md).
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Откройте адрес из терминала, перейдите в «Проекты» и выберите Task Manager. Прямой путь в Shell — `/projects/task-manager/app`. Чтобы запустить только доску, выполните `pnpm --filter task-manager dev`.
+
+## Работа с задачами
+
+1. Введите название и нажмите Enter или «Добавить задачу». Карточка появится в колонке «К выполнению». Одни пробелы не считаются названием.
+2. Перетащите карточку мышью за название в другую колонку. На телефоне выберите статус в списке на карточке. С клавиатуры перейдите к списку клавишей Tab и выберите статус стрелками.
+3. Нажмите «Изменить», введите новое название и сохраните его. Статус останется прежним. Кнопка «Отмена» или клавиша Escape закроет окно без изменений.
+4. Нажмите «Удалить» и подтвердите действие. Если названия совпадают, исчезнет только выбранная карточка.
+
+## Хранение данных
+
+Доска сохраняет задачи в `localStorage` браузера под ключом `frontend-hub:task-manager`. После обновления страницы задачи остаются на месте. У разных адресов и портов своё хранилище, поэтому при отдельном запуске модуля и внутри Shell списки могут отличаться.
+
+Если браузер запретил запись или сохранённые данные повреждены, появится предупреждение. Доской можно пользоваться до ухода со страницы. Новые изменения в этом режиме не записываются.
+
+## Проверка
+
+- `pnpm --filter task-manager test` — создание, перенос, переименование, удаление и работа с хранилищем.
+- `pnpm --filter shell test` — открытие модулей внутри Shell и обработка неизвестных адресов.
+- `pnpm check` — проверка типов, линтинг, форматирование и сборка.
+
+Для ручной проверки создайте две задачи с одинаковым названием. Перенесите одну в «В работе», переименуйте её и удалите вторую. Обновите страницу. На доске должна остаться одна переименованная карточка в колонке «В работе».
