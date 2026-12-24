@@ -1,0 +1,9 @@
+body {
+  margin: 0;
+  background: var(--fh-color-bg-canvas);
+}
+#root {
+  max-width: 80rem;
+  margin: auto;
+  padding: clamp(0.75rem, 3vw, 2.5rem);
+}

@@ -8,7 +8,7 @@ import { renderToReadableStream } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { createServer } from 'vite';
 
-const projectIds = ['finwise', 'portfolio', 'quiz-platform', 'task-manager'];
+const otherProjects = ['finwise', 'portfolio', 'task-manager'];
 
 let server;
 let App;
@@ -49,13 +49,24 @@ async function renderShell(path) {
 test('каталог содержит ссылки на все четыре модуля', async () => {
   const html = await renderShell('/projects');
 
-  for (const id of projectIds) {
+  for (const id of [...otherProjects, 'orbita']) {
     assert.ok(html.includes(`href="/projects/${id}/app"`));
   }
 });
 
 test('индексный маршрут каждого модуля открывается в Shell', async (t) => {
-  for (const id of projectIds) {
+  await t.test('orbita', async () => {
+    const html = await renderShell('/projects/orbita/app');
+
+    assert.match(html, /id="main-content"/);
+    assert.match(html, /<h1[^>]*>Орбита<\/h1>/);
+    assert.match(html, /Состояние сети/);
+    assert.match(html, /Мурманск/);
+    assert.match(html, /96,67 %/);
+    assert.ok(html.includes('href="/projects/orbita"'));
+  });
+
+  for (const id of otherProjects) {
     await t.test(id, async () => {
       const html = await renderShell(`/projects/${id}/app`);
       const heading = id === 'finwise' ? 'FinWise' : id;
@@ -100,6 +111,7 @@ test('неизвестный модуль и неизвестная страни
   for (const path of [
     '/projects/unknown/app',
     '/projects/finwise/app/unknown',
+    '/projects/orbita/app/unknown',
   ]) {
     await t.test(path, async () => {
       const html = await renderShell(path);

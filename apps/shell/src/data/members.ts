@@ -46,17 +46,14 @@ export const members: Member[] = [
   },
   {
     id: 'ui',
-    name: 'Мария Лебедева',
+    name: 'Ульяна Усачева',
     role: 'UI Kit',
     focus: 'Дизайн-токены и общая библиотека компонентов',
-    bio: 'Разрабатывает дизайн-систему платформы: токены, базовые компоненты, состояния и документацию публичного API.',
+    bio: 'Разрабатывает библиотеку компонентов Frontend Hub и симулятор «Орбита». В нём можно проследить путь сигнала от терминала в Арктике до наземной станции.',
     skills: ['Design System', 'Components', 'Tokens', 'Documentation'],
     stack: ['React', 'TypeScript', 'CSS', 'Vite'],
-    links: [
-      { label: 'GitHub', href: 'https://github.com/' },
-      { label: 'Telegram', href: 'https://t.me/' },
-    ],
-    projectId: 'quiz-platform',
+    links: [{ label: 'GitHub', href: 'https://github.com/UsachovaUlyana' }],
+    projectId: 'orbita',
   },
   {
     id: 'integration',

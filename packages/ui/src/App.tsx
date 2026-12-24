@@ -35,7 +35,7 @@ const colors = [
 const projectOptions = [
   { label: 'Portfolio', value: 'portfolio' },
   { label: 'FinWise', value: 'finwise' },
-  { label: 'Quiz Platform', value: 'quiz' },
+  { label: 'Орбита', value: 'orbita' },
   { label: 'Task Manager', value: 'tasks' },
 ];
 
