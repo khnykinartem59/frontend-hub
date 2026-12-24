@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { useTheme } from 'ui';
 
 import { CalendarToolbar } from './components/CalendarToolbar';
 import { DayView } from './components/DayView';
@@ -41,7 +40,6 @@ function isEditableTarget(target: EventTarget | null): boolean {
 export function App() {
   const today = todayKey();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { resolvedTheme, setTheme } = useTheme();
 
   const rawView = searchParams.get('view');
   const view: CalendarView = VIEWS.includes(rawView as CalendarView)
@@ -122,10 +120,6 @@ export function App() {
     );
   }, []);
 
-  const toggleTheme = useCallback(() => {
-    setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
-  }, [resolvedTheme, setTheme]);
-
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (
@@ -170,10 +164,8 @@ export function App() {
         onNavigate={handleNavigate}
         onQueryChange={setQuery}
         onToday={handleToday}
-        onToggleTheme={toggleTheme}
         onViewChange={handleViewChange}
         query={query}
-        resolvedTheme={resolvedTheme}
         view={view}
       />
 

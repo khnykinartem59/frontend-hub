@@ -1,11 +1,4 @@
-import {
-  ChevronLeft,
-  ChevronRight,
-  Moon,
-  Plus,
-  Search,
-  Sun,
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight, Plus, Search } from 'lucide-react';
 import { Button, Heading, Input, Segment, SegmentedControl, Text } from 'ui';
 
 import { getPeriodTitle } from '../model/calendar';
@@ -18,10 +11,8 @@ interface CalendarToolbarProps {
   onNavigate: (direction: -1 | 1) => void;
   onQueryChange: (query: string) => void;
   onToday: () => void;
-  onToggleTheme: () => void;
   onViewChange: (view: CalendarView) => void;
   query: string;
-  resolvedTheme: 'dark' | 'light';
   view: CalendarView;
 }
 
@@ -43,10 +34,8 @@ export function CalendarToolbar({
   onNavigate,
   onQueryChange,
   onToday,
-  onToggleTheme,
   onViewChange,
   query,
-  resolvedTheme,
   view,
 }: CalendarToolbarProps) {
   return (
@@ -61,25 +50,6 @@ export function CalendarToolbar({
           </Text>
         </div>
         <div className="calendar__header-actions">
-          <Button
-            aria-label={
-              resolvedTheme === 'dark'
-                ? 'Включить светлую тему'
-                : 'Включить тёмную тему'
-            }
-            onClick={onToggleTheme}
-            size="sm"
-            startIcon={
-              resolvedTheme === 'dark' ? (
-                <Sun size={16} aria-hidden="true" />
-              ) : (
-                <Moon size={16} aria-hidden="true" />
-              )
-            }
-            variant="ghost"
-          >
-            {resolvedTheme === 'dark' ? 'Светлая тема' : 'Тёмная тема'}
-          </Button>
           <Button
             onClick={onCreate}
             size="sm"
