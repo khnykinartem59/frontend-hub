@@ -222,6 +222,101 @@
   touch-action: none;
   cursor: grab;
 }
+.ob-sky canvas:active {
+  cursor: grabbing;
+}
+.orbita .ob-sky canvas:focus-visible {
+  outline-offset: -3px;
+}
+.ob-top,
+.ob-bottom {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.ob-top {
+  top: 14px;
+}
+.ob-bottom {
+  bottom: 14px;
+}
+.ob-top > *,
+.ob-bottom > * {
+  pointer-events: auto;
+}
+.ob-live,
+.ob-key {
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+.ob-live,
+.ob-sky .ob-key {
+  text-shadow: 0 1px 4px #07112d;
+}
+.ob-key {
+  gap: 16px;
+}
+.ob-key i,
+.ob-live i,
+.ob-clients i {
+  background: var(--o-ok);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.ob-sky .ob-live i {
+  background: #65f5c5;
+  box-shadow: 0 0 10px #65f5c589;
+}
+.ob-tools {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 5px;
+}
+.orbita .ob-sky .fh-button {
+  width: 35px;
+  height: 35px;
+  min-width: 35px;
+}
+.orbita .ob-sky .fh-button[aria-pressed='true'] {
+  border-color: #a7c2ff;
+  color: #ccd8ff;
+  background: #253c75;
+}
+.ob-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #070c2099;
+}
+.ob-inspect {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 12px;
+  border: 1px solid #dae3ff42;
+  background: #0c1635f5;
+  width: max-content;
+  max-width: 95%;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 10px;
+  font-size: 0.825rem;
+}
+.orbita .ob-inspect .fh-button:first-of-type {
+  width: auto;
+}
 .ob-stats {
   grid-area: stats;
   min-width: 0;
@@ -339,6 +434,144 @@
   background: transparent;
   width: 100%;
   justify-content: space-between;
+}
+.ob-time {
+  grid-area: time;
+  background: var(--o-panel);
+  border-top: 1px solid var(--o-line);
+  padding: 14px 20px 17px;
+  min-width: 0;
+}
+.ob-playback {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.ob-transport {
+  gap: 4px;
+}
+.orbita .ob-transport .fh-button--ghost {
+  border-color: transparent;
+  background: none;
+  color: var(--o-note);
+}
+.orbita .ob-play {
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+}
+.orbita .ob-play svg {
+  width: 15px;
+  height: 15px;
+}
+.ob-playback time {
+  font: 500 1.28rem/1 var(--ob-display);
+  min-width: 4.8rem;
+  letter-spacing: -0.035em;
+}
+.ob-playback .ob-key {
+  color: var(--o-note);
+  margin-left: auto;
+}
+.ob-chart {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  margin-top: 11px;
+  padding-bottom: 20px;
+}
+.ob-names {
+  display: grid;
+}
+.orbita .ob-names .fh-button {
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--o-note);
+  justify-content: flex-start;
+  font-size: 0.75rem;
+  height: 20px;
+}
+.orbita .ob-names .fh-button[aria-pressed='true'] {
+  color: var(--o-ink);
+  font-weight: 850;
+}
+.ob-tracks {
+  position: relative;
+  min-width: 0;
+}
+.ob-tracks svg {
+  display: block;
+}
+.ob-tracks rect:not([rx]) {
+  stroke: var(--o-stop);
+  stroke-width: 0.5px;
+  vector-effect: non-scaling-stroke;
+}
+.ob-tracks > i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--o-ink);
+  box-shadow: 0 0 3px #03091887;
+}
+.ob-tracks > i:before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  border-inline: 5px solid transparent;
+  border-top: 7px solid var(--o-ink);
+}
+.ob-tracks input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  cursor: ew-resize;
+  appearance: none;
+  opacity: 0;
+}
+.ob-tracks input::-webkit-slider-thumb {
+  width: 1px;
+  appearance: none;
+  height: 60px;
+}
+.ob-tracks input::-moz-range-thumb {
+  width: 1px;
+  border: none;
+  height: 60px;
+}
+.ob-tracks:has(input:focus-visible) {
+  outline: 2px solid var(--o-chosen);
+  outline-offset: 3px;
+}
+.ob-hours {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 60px;
+  color: var(--o-note);
+  font-size: 0.69rem;
+}
+.orbita .ob-hours .fh-button {
+  position: absolute;
+  transform: translateX(-50%);
+  font: inherit;
+  height: 24px;
+  border: 0;
+  padding-inline: 2px;
+  color: inherit;
+  background: transparent;
+}
+.orbita .ob-hours .fh-button:first-child {
+  transform: none;
+}
+.ob-hours > span {
+  position: absolute;
+  right: 0;
+  line-height: 24px;
 }
 @container (max-width: 830px) {
   .ob-head {
