@@ -47,15 +47,15 @@ importers:
       app-contract:
         specifier: workspace:*
         version: link:../../packages/app-contract
+      calendar:
+        specifier: workspace:*
+        version: link:../../projects/calendar
       finwise:
         specifier: workspace:*
         version: link:../../projects/finwise
       orbita:
         specifier: workspace:*
         version: link:../../projects/orbita
-      portfolio:
-        specifier: workspace:*
-        version: link:../../projects/portfolio
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -177,6 +177,49 @@ importers:
         specifier: ^8.4.0
         version: 8.4.1(@types/node@26.6.11)
 
+  projects/calendar:
+    dependencies:
+      app-contract:
+        specifier: workspace:*
+        version: link:../../packages/app-contract
+      lucide-react:
+        specifier: 1.96.0
+        version: 1.96.0(@types/react@19.3.3)(react@19.3.1)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+      react-router-dom:
+        specifier: ^7.1.0
+        version: 7.18.7(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      ui:
+        specifier: workspace:*
+        version: link:../../packages/ui
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.6
+        version: 26.6.11
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.3)
+      '@vitejs/plugin-react':
+        specifier: ^6.3.0
+        version: 6.3.1(vite@8.4.1(@types/node@26.6.11))
+      config:
+        specifier: workspace:*
+        version: link:../../packages/config
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
+      vite:
+        specifier: ^8.4.0
+        version: 8.4.1(@types/node@26.6.11)
+
   projects/finwise:
     dependencies:
       app-contract:
@@ -240,40 +283,6 @@ importers:
       ui:
         specifier: workspace:*
         version: link:../../packages/ui
-    devDependencies:
-      '@types/node':
-        specifier: ^26.6.6
-        version: 26.6.11
-      '@types/react':
-        specifier: ^19.3.0
-        version: 19.3.3
-      '@types/react-dom':
-        specifier: ^19.3.0
-        version: 19.3.0(@types/react@19.3.3)
-      '@vitejs/plugin-react':
-        specifier: ^6.3.0
-        version: 6.3.1(vite@8.4.1(@types/node@26.6.11))
-      config:
-        specifier: workspace:*
-        version: link:../../packages/config
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
-      vite:
-        specifier: ^8.4.0
-        version: 8.4.1(@types/node@26.6.11)
-
-  projects/portfolio:
-    dependencies:
-      app-contract:
-        specifier: workspace:*
-        version: link:../../packages/app-contract
-      react:
-        specifier: ^19.3.1
-        version: 19.3.1
-      react-dom:
-        specifier: ^19.3.1
-        version: 19.3.1(react@19.3.1)
     devDependencies:
       '@types/node':
         specifier: ^26.6.6
