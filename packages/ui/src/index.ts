@@ -55,9 +55,5 @@ export {
   type TextSize,
   type TextTone,
 } from './components/Typography';
-export {
-  ThemeProvider,
-  useTheme,
-  type Theme,
-  type ThemeProviderProps,
-} from './theme/ThemeProvider';
+export { ThemeProvider, type ThemeProviderProps } from './theme/ThemeProvider';
+export { useTheme, type Theme } from './theme/useTheme';

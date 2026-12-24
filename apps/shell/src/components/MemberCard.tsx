@@ -12,26 +12,17 @@ import {
 import { type Member } from '../data/members';
 
 import { LinkButton } from './LinkButton';
+import { MemberAvatar } from './MemberAvatar';
 
 export interface MemberCardProps {
   member: Member;
-}
-
-function getInitials(name: string): string {
-  return name
-    .split(' ')
-    .slice(0, 2)
-    .map((part) => part.charAt(0))
-    .join('');
 }
 
 export function MemberCard({ member }: MemberCardProps) {
   return (
     <Card className="member-card" interactive padding="md">
       <CardHeader>
-        <div aria-hidden="true" className="member-card__avatar">
-          {getInitials(member.name)}
-        </div>
+        <MemberAvatar name={member.name} />
         <Badge>{member.role}</Badge>
       </CardHeader>
       <CardBody>
