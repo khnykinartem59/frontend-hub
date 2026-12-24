@@ -69,10 +69,17 @@ test('индексный маршрут каждого модуля открыв
   for (const id of otherProjects) {
     await t.test(id, async () => {
       const html = await renderShell(`/projects/${id}/app`);
-      const heading = id === 'finwise' ? 'FinWise' : id;
 
       assert.match(html, /id="main-content"/);
-      assert.match(html, new RegExp(`<h1(?:\\s[^>]*)?>${heading}</h1>`));
+      if (id === 'task-manager') {
+        assert.match(html, /<h1[^>]*>Task Manager<\/h1>/);
+        for (const column of ['К выполнению', 'В работе', 'Готово']) {
+          assert.ok(html.includes(`aria-label="${column}"`));
+        }
+      } else {
+        const heading = id === 'finwise' ? 'FinWise' : id;
+        assert.match(html, new RegExp(`<h1(?:\\s[^>]*)?>${heading}</h1>`));
+      }
       assert.ok(html.includes(`href="/projects/${id}"`));
     });
   }
