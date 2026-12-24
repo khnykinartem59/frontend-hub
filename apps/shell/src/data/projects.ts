@@ -1,3 +1,5 @@
+import orbitaCover from 'orbita/cover.png';
+
 export type ProjectAccent = 'peach' | 'lavender' | 'pink' | 'violet';
 export type ProjectStatus = 'ready' | 'in-progress';
 
@@ -7,6 +9,7 @@ export interface Project {
   author: string;
   authorId: string;
   category: string;
+  cover?: string;
   description: string;
   id: string;
   monogram: string;
@@ -48,19 +51,20 @@ export const projects: Project[] = [
     appRoute: '/projects/portfolio/app',
   },
   {
-    id: 'quiz-platform',
-    title: 'Quiz Platform',
-    tagline: 'Конструктор квизов с прогрессом и результатами.',
+    id: 'orbita',
+    title: 'Орбита',
+    tagline: 'Проследите путь сигнала через спутники над Арктикой.',
     description:
-      'Платформа для прохождения квизов: выбор темы, таймер, подсчёт баллов и разбор ответов. Подключается к оболочке как отдельный модуль.',
-    author: 'Мария Лебедева',
+      'Вращайте Землю, меняйте состав группировки и отключайте спутники. Узнайте, когда три северных терминала теряют связь с Мурманском и как сократить перерывы.',
+    author: 'Ульяна Усачева',
     authorId: 'ui',
-    category: 'Обучение',
-    tech: ['React', 'TypeScript', 'State', 'Vite'],
+    category: 'Космос',
+    cover: orbitaCover,
+    tech: ['React', 'TypeScript', 'Canvas', 'Vite'],
     status: 'in-progress',
     accent: 'violet',
-    monogram: 'Qz',
-    appRoute: '/projects/quiz-platform/app',
+    monogram: 'Ор',
+    appRoute: '/projects/orbita/app',
   },
   {
     id: 'task-manager',

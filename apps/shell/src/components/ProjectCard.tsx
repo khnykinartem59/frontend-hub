@@ -25,7 +25,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
         aria-hidden="true"
         className={`project-card__cover project-card__cover--${project.accent}`}
       >
-        <span>{project.monogram}</span>
+        {project.cover ? (
+          <img alt="" loading="lazy" src={project.cover} />
+        ) : (
+          <span>{project.monogram}</span>
+        )}
       </div>
       <CardHeader>
         <div className="project-card__title">

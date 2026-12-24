@@ -28,10 +28,14 @@ function createModuleEntry(
     const routes: RouteObject[] = [
       {
         element: (
-          <section aria-label={manifest.title} className="page">
+          <section aria-label={manifest.title} className="page module-host">
             <div>
-              <LinkButton to={`/projects/${projectId}`} variant="secondary">
-                Страница проекта
+              <LinkButton
+                to={`/projects/${projectId}`}
+                variant="ghost"
+                size="sm"
+              >
+                ← Страница проекта
               </LinkButton>
             </div>
             <Outlet />
@@ -55,7 +59,7 @@ function createModuleEntry(
 const projectModules = new Map([
   createModuleEntry('finwise', () => import('finwise')),
   createModuleEntry('portfolio', () => import('portfolio')),
-  createModuleEntry('quiz-platform', () => import('quiz-platform')),
+  createModuleEntry('orbita', () => import('orbita')),
   createModuleEntry('task-manager', () => import('task-manager')),
 ]);
 
