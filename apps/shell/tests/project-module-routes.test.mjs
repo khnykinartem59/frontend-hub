@@ -60,7 +60,9 @@ test('индексный маршрут каждого модуля открыв
 
     assert.match(html, /id="main-content"/);
     assert.match(html, /<h1[^>]*>Орбита<\/h1>/);
+    assert.match(html, /Состояние сети/);
     assert.match(html, /Мурманск/);
+    assert.match(html, /96,67 %/);
     assert.ok(html.includes('href="/projects/orbita"'));
   });
 
