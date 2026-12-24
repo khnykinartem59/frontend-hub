@@ -23,11 +23,11 @@ export default function ProjectsPage() {
     <div className="page">
       <PageHeader
         actions={
-          <Badge tone="accent">
+          <Badge tone="accent" role="status" aria-atomic="true">
             {filteredProjects.length} из {projects.length}
           </Badge>
         }
-        description="Каталог проектов команды. Фильтруйте по технологии и открывайте страницу проекта или сразу его модуль."
+        description="Выберите технологию, чтобы найти проекты, в которых её используют."
         eyebrow="Каталог"
         title="Проекты"
       />
@@ -68,7 +68,7 @@ export default function ProjectsPage() {
       ) : (
         <div className="project-grid">
           {filteredProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+            <ProjectCard level={2} key={project.id} project={project} />
           ))}
         </div>
       )}

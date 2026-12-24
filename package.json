@@ -12,12 +12,9 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
-  },
-  "pnpm": {
-    "overrides": {
-      "typescript": "6.0.3"
-    }
+    "format:check": "prettier --check .",
+    "test": "pnpm -r --if-present test",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -29,7 +26,7 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.0",
     "prettier": "^3.10.3",
-    "typescript": "~7.0.2",
+    "typescript": "6.0.3",
     "typescript-eslint": "^8.74.0"
   }
 }

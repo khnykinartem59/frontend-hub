@@ -78,7 +78,7 @@ export const packages: PackageEntry[] = [
   },
   {
     path: 'projects/*',
-    name: 'finwise · portfolio · quiz-platform · task-manager',
+    name: 'calendar · finwise · orbita · task-manager',
     purpose: 'Четыре подключаемых проектных модуля.',
   },
 ];

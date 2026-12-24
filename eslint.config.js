@@ -1,3 +1,5 @@
+import { readdirSync } from 'node:fs';
+
 import js from '@eslint/js';
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
 import importX from 'eslint-plugin-import-x';
@@ -6,6 +8,17 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
+
+const projectZones = readdirSync(new URL('./projects/', import.meta.url), {
+  withFileTypes: true,
+})
+  .filter((entry) => entry.isDirectory())
+  .map(({ name }) => ({
+    target: `./projects/${name}`,
+    from: './projects',
+    except: [`./${name}`],
+    message: 'Общий код вынесите в packages/shared или packages/ui.',
+  }));
 
 export default tseslint.config(
   {
@@ -37,17 +50,13 @@ export default tseslint.config(
       'import-x': importX,
     },
     settings: {
+      ...importX.flatConfigs.typescript.settings,
       react: { version: '19.3' },
       'import-x/resolver-next': [
         createTypeScriptImportResolver({
           alwaysTryTypes: true,
           noWarnOnMultipleProjects: true,
-          project: [
-            './tsconfig.base.json',
-            './apps/*/tsconfig.json',
-            './packages/*/tsconfig.json',
-            './projects/*/tsconfig.json',
-          ],
+          project: `${import.meta.dirname}/{apps,packages,projects}/*/tsconfig.json`,
         }),
       ],
     },
@@ -86,6 +95,11 @@ export default tseslint.config(
         },
       ],
       'import-x/no-duplicates': 'error',
+      'import-x/no-cycle': ['error', { includeTypes: true }],
+      'import-x/no-restricted-paths': [
+        'error',
+        { basePath: import.meta.dirname, zones: projectZones },
+      ],
       'no-console': ['warn', { allow: ['warn', 'error'] }],
       'prefer-const': 'error',
     },

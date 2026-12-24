@@ -1,22 +1,12 @@
 import {
-  createContext,
-  useContext,
-  useEffect,
+  useLayoutEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from 'react';
 
-export type Theme = 'dark' | 'light' | 'system';
-type ResolvedTheme = Exclude<Theme, 'system'>;
-
-interface ThemeContextValue {
-  resolvedTheme: ResolvedTheme;
-  setTheme: (theme: Theme) => void;
-  theme: Theme;
-}
-
-const ThemeContext = createContext<ThemeContextValue | null>(null);
+import { ThemeContext, type Theme, type ThemeContextValue } from './useTheme';
 
 export interface ThemeProviderProps {
   children: ReactNode;
@@ -24,12 +14,27 @@ export interface ThemeProviderProps {
   storageKey?: string;
 }
 
-function resolveTheme(theme: Theme): ResolvedTheme {
-  if (theme !== 'system') return theme;
-  if (typeof window === 'undefined') return 'dark';
-  return window.matchMedia('(prefers-color-scheme: light)').matches
-    ? 'light'
-    : 'dark';
+const lightMode = '(prefers-color-scheme: light)';
+
+function subscribe(notify: () => void) {
+  const query = window.matchMedia(lightMode);
+  query.addEventListener('change', notify);
+  return () => query.removeEventListener('change', notify);
+}
+
+function prefersLight() {
+  return window.matchMedia(lightMode).matches;
+}
+
+function readTheme(key: string, fallback: Theme): Theme {
+  try {
+    const stored = window.localStorage.getItem(key);
+    if (stored === 'light' || stored === 'dark' || stored === 'system')
+      return stored;
+  } catch {
+    // В приватном режиме хранилище может быть недоступно.
+  }
+  return fallback;
 }
 
 export function ThemeProvider({
@@ -37,26 +42,14 @@ export function ThemeProvider({
   defaultTheme = 'dark',
   storageKey = 'frontend-hub-theme',
 }: ThemeProviderProps) {
-  const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window === 'undefined') return defaultTheme;
-    const stored = window.localStorage.getItem(storageKey);
-    return stored === 'dark' || stored === 'light' || stored === 'system'
-      ? stored
-      : defaultTheme;
-  });
-  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>(() =>
-    resolveTheme(theme),
+  const [theme, setThemeState] = useState<Theme>(() =>
+    readTheme(storageKey, defaultTheme),
   );
+  const light = useSyncExternalStore(subscribe, prefersLight, () => false);
+  const systemTheme = light ? 'light' : 'dark';
+  const resolvedTheme = theme === 'system' ? systemTheme : theme;
 
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: light)');
-    const update = () => setResolvedTheme(resolveTheme(theme));
-    update();
-    mediaQuery.addEventListener('change', update);
-    return () => mediaQuery.removeEventListener('change', update);
-  }, [theme]);
-
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = resolvedTheme;
   }, [resolvedTheme]);
 
@@ -64,8 +57,12 @@ export function ThemeProvider({
     () => ({
       resolvedTheme,
       setTheme: (nextTheme) => {
-        window.localStorage.setItem(storageKey, nextTheme);
         setThemeState(nextTheme);
+        try {
+          window.localStorage.setItem(storageKey, nextTheme);
+        } catch {
+          // Выбор сохранится до перезагрузки страницы.
+        }
       },
       theme,
     }),
@@ -75,12 +72,4 @@ export function ThemeProvider({
   return (
     <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );
-}
-
-export function useTheme(): ThemeContextValue {
-  const context = useContext(ThemeContext);
-  if (!context) {
-    throw new Error('useTheme must be used inside ThemeProvider');
-  }
-  return context;
 }

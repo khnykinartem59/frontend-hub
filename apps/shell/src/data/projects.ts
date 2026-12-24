@@ -1,3 +1,6 @@
+import finwiseCover from 'finwise/cover.png';
+import orbitaCover from 'orbita/cover.png';
+
 export type ProjectAccent = 'peach' | 'lavender' | 'pink' | 'violet';
 export type ProjectStatus = 'ready' | 'in-progress';
 
@@ -7,12 +10,14 @@ export interface Project {
   author: string;
   authorId: string;
   category: string;
+  cover?: string;
   description: string;
   id: string;
   monogram: string;
   status: ProjectStatus;
   tagline: string;
   tech: string[];
+  technologyDescription?: string;
   title: string;
 }
 
@@ -23,56 +28,60 @@ export const projects: Project[] = [
     tagline: 'Личный финансовый дашборд с бюджетами и целями.',
     description:
       'FinWise помогает вести личный бюджет: учитывает доходы и расходы, показывает динамику накоплений и подсказывает, как достичь финансовой цели быстрее.',
-    author: 'Анна Морозова',
-    authorId: 'infra',
+    author: 'Ксения Тюнякина',
+    authorId: 'integration',
     category: 'Финансы',
+    cover: finwiseCover,
     tech: ['React', 'TypeScript', 'Vite', 'Charts'],
-    status: 'in-progress',
+    status: 'ready',
     accent: 'peach',
     monogram: 'Fw',
     appRoute: '/projects/finwise/app',
   },
   {
-    id: 'portfolio',
-    title: 'Portfolio',
-    tagline: 'Персональный сайт разработчика с проектами и стеком.',
+    id: 'calendar',
+    title: 'Календарь',
+    tagline: 'Личный календарь с событиями по дням, неделям и месяцам.',
     description:
-      'Портфолио-визитка с историей проектов, навыками, опытом и формой обратной связи. Собирается как самостоятельный модуль платформы.',
-    author: 'Илья Соколов',
+      'Календарь для планирования личных и рабочих дел: представления месяца, недели и дня, события с категориями и поиском. События сохраняются в браузере.',
+    author: 'Артем Хныкин',
     authorId: 'shell',
-    category: 'Портфолио',
-    tech: ['React', 'TypeScript', 'CSS', 'Vite'],
+    category: 'Планирование',
+    tech: ['React', 'TypeScript', 'UI Kit', 'Vite'],
     status: 'ready',
     accent: 'lavender',
-    monogram: 'Pf',
-    appRoute: '/projects/portfolio/app',
+    monogram: 'Ка',
+    appRoute: '/projects/calendar/app',
   },
   {
-    id: 'quiz-platform',
-    title: 'Quiz Platform',
-    tagline: 'Конструктор квизов с прогрессом и результатами.',
+    id: 'orbita',
+    title: 'Орбита',
+    tagline: 'Проследите путь сигнала через спутники над Арктикой.',
     description:
-      'Платформа для прохождения квизов: выбор темы, таймер, подсчёт баллов и разбор ответов. Подключается к оболочке как отдельный модуль.',
-    author: 'Мария Лебедева',
+      '«Орбита» — интерактивный симулятор спутниковой связи в Арктике. Он показывает маршрут сигнала до Мурманска и позволяет менять состав группировки, дальность и сценарии отказов, чтобы увидеть периоды потери связи.',
+    technologyDescription:
+      'Проект создан на React и TypeScript и собран с Vite. Интерактивная 3D-планета отрисовывается без готового 3D-движка на Canvas 2D: текстуры Земли проецируются на сферу, а спутники, орбиты и маршруты рассчитываются и анимируются в реальном времени.',
+    author: 'Ульяна Усачева',
     authorId: 'ui',
-    category: 'Обучение',
-    tech: ['React', 'TypeScript', 'State', 'Vite'],
-    status: 'in-progress',
+    category: 'Космос',
+    cover: orbitaCover,
+    tech: ['React', 'TypeScript', 'Canvas 2D', 'Vite'],
+    status: 'ready',
     accent: 'violet',
-    monogram: 'Qz',
-    appRoute: '/projects/quiz-platform/app',
+    monogram: 'Ор',
+    appRoute: '/projects/orbita/app',
   },
   {
     id: 'task-manager',
     title: 'Task Manager',
-    tagline: 'Канбан-доска с задачами, фильтрами и дедлайнами.',
+    tagline: 'Канбан-доска для личных задач.',
     description:
-      'Менеджер задач с доской, приоритетами, дедлайнами и сохранением состояния. Демонстрирует работу с формами и локальным хранилищем.',
-    author: 'Дмитрий Орлов',
-    authorId: 'integration',
+      'Создавайте, переименовывайте и удаляйте задачи. Перетаскивайте карточки между колонками или выбирайте статус из списка. Задачи сохраняются в браузере.',
+    author: 'Мария Рязанова',
+    authorId: 'infra',
     category: 'Продуктивность',
     tech: ['React', 'TypeScript', 'DnD', 'Vite'],
-    status: 'in-progress',
+    status: 'ready',
     accent: 'pink',
     monogram: 'Tm',
     appRoute: '/projects/task-manager/app',
