@@ -8,7 +8,7 @@ import { renderToReadableStream } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { createServer } from 'vite';
 
-const otherProjects = ['finwise', 'portfolio', 'task-manager'];
+const otherProjects = ['calendar', 'finwise', 'task-manager'];
 
 let server;
 let App;
@@ -66,19 +66,26 @@ test('индексный маршрут каждого модуля открыв
     assert.ok(html.includes('href="/projects/orbita"'));
   });
 
+  const headings = {
+    calendar: 'Календарь',
+    finwise: 'FinWise',
+    'task-manager': 'Task Manager',
+  };
+
   for (const id of otherProjects) {
     await t.test(id, async () => {
       const html = await renderShell(`/projects/${id}/app`);
 
       assert.match(html, /id="main-content"/);
+      assert.match(html, new RegExp(`<h1(?:\\s[^>]*)?>${headings[id]}</h1>`));
       if (id === 'task-manager') {
-        assert.match(html, /<h1[^>]*>Task Manager<\/h1>/);
         for (const column of ['К выполнению', 'В работе', 'Готово']) {
           assert.ok(html.includes(`aria-label="${column}"`));
         }
-      } else {
-        const heading = id === 'finwise' ? 'FinWise' : id;
-        assert.match(html, new RegExp(`<h1(?:\\s[^>]*)?>${heading}</h1>`));
+      }
+      if (id === 'calendar') {
+        assert.ok(html.includes('Сегодня'));
+        assert.ok(html.includes('Создать событие'));
       }
       assert.ok(html.includes(`href="/projects/${id}"`));
     });

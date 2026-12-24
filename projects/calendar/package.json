@@ -1,5 +1,5 @@
 {
-  "name": "portfolio",
+  "name": "calendar",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -11,12 +11,16 @@
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test"
   },
   "dependencies": {
     "app-contract": "workspace:*",
+    "lucide-react": "1.96.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.1.0",
+    "ui": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

@@ -19,13 +19,13 @@ export const members: Member[] = [
   {
     id: 'shell',
     name: 'Артем Хныкин',
-    role: 'Shell · Portfolio',
-    focus: 'Оболочка платформы и проект Portfolio',
-    bio: 'Разработал Shell — общую оболочку Frontend Hub с навигацией, адаптивной компоновкой и маршрутизацией. Автор персонального сайта Portfolio.',
+    role: 'Shell · Календарь',
+    focus: 'Оболочка платформы и проект «Календарь»',
+    bio: 'Разработал Shell — общую оболочку Frontend Hub с навигацией, адаптивной компоновкой и маршрутизацией. Автор личного календаря с событиями и планированием.',
     skills: ['Layout', 'Routing', 'Responsive', 'Accessibility'],
     stack: ['React', 'TypeScript', 'React Router', 'CSS'],
     links: [{ label: 'GitHub', href: 'https://github.com/khnykinartem59' }],
-    projectId: 'portfolio',
+    projectId: 'calendar',
   },
   {
     id: 'ui',

@@ -1,12 +1,12 @@
 import finwise from '../assets/finwise.svg';
-import portfolio from '../assets/portfolio.svg';
+import calendarCover from '../assets/portfolio.svg';
 import tasks from '../assets/tasks.svg';
 
 import type { Project } from '../data/projects';
 
 const illustrations: Partial<Record<string, string>> = {
+  calendar: calendarCover,
   finwise,
-  portfolio,
   'task-manager': tasks,
 };
 

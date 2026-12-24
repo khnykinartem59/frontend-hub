@@ -57,8 +57,8 @@ function createModuleEntry(
 }
 
 const projectModules = new Map([
+  createModuleEntry('calendar', () => import('calendar')),
   createModuleEntry('finwise', () => import('finwise')),
-  createModuleEntry('portfolio', () => import('portfolio')),
   createModuleEntry('orbita', () => import('orbita')),
   createModuleEntry('task-manager', () => import('task-manager')),
 ]);

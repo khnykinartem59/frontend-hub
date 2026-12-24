@@ -5,10 +5,10 @@ import { App } from './App';
 import type { ModuleManifest } from 'app-contract';
 
 export const manifest = {
-  id: 'portfolio',
-  title: 'Portfolio',
-  description: 'Учебный проект персонального портфолио разработчика.',
+  id: 'calendar',
+  title: 'Календарь',
+  description: 'Личный календарь с событиями по дням, неделям и месяцам.',
   author: 'Артем Хныкин',
-  tech: ['React', 'TypeScript', 'Vite'],
+  tech: ['React', 'TypeScript', 'UI Kit', 'Vite'],
   routes: [{ index: true, element: createElement(App) }],
 } satisfies ModuleManifest;
