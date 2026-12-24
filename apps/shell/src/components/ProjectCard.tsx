@@ -11,34 +11,24 @@ import {
 
 import { type Project, projectStatusLabel } from '../data/projects';
 
-import { ArrowRightIcon } from './Icons';
+import { ArrowUpRightIcon } from './Icons';
 import { LinkButton } from './LinkButton';
+import { ProjectCover } from './ProjectCover';
 
 export interface ProjectCardProps {
   project: Project;
+  level?: 2 | 3;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, level = 3 }: ProjectCardProps) {
   return (
-    <Card className="project-card" interactive padding="md">
-      <div
-        aria-hidden="true"
-        className={`project-card__cover project-card__cover--${project.accent}`}
-      >
-        {project.cover ? (
-          <img alt="" loading="lazy" src={project.cover} />
-        ) : (
-          <span>{project.monogram}</span>
-        )}
-      </div>
+    <Card className="project-card" interactive padding="none">
+      <ProjectCover project={project} />
       <CardHeader>
-        <div className="project-card__title">
-          <Badge tone="accent">{project.category}</Badge>
-          <Heading level={3} size="h3">
-            {project.title}
-          </Heading>
-        </div>
-        <Badge tone={project.status === 'ready' ? 'success' : 'warning'}>
+        <Heading level={level} size="h3">
+          {project.title}
+        </Heading>
+        <Badge dot tone={project.status === 'ready' ? 'success' : 'warning'}>
           {projectStatusLabel[project.status]}
         </Badge>
       </CardHeader>
@@ -51,21 +41,23 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <Badge key={item}>{item}</Badge>
           ))}
         </Stack>
-        <Text size="xs" tone="muted">
-          Автор · {project.author}
+        <Text size="xs" tone="muted" className="project-card__author">
+          {project.author}
         </Text>
       </CardBody>
       <CardFooter>
         <LinkButton
           size="sm"
+          aria-label={`Подробнее о проекте ${project.title}`}
           to={`/projects/${project.id}`}
           variant="secondary"
         >
           Подробнее
         </LinkButton>
         <LinkButton
-          endIcon={<ArrowRightIcon height={16} width={16} />}
+          endIcon={<ArrowUpRightIcon height={16} width={16} />}
           size="sm"
+          aria-label={`Открыть ${project.title}`}
           to={project.appRoute}
         >
           Открыть
