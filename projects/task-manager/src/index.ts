@@ -8,7 +8,7 @@ export const manifest = {
   id: 'task-manager',
   title: 'Task Manager',
   description: 'Учебный проект для организации задач.',
-  author: 'Автор проекта Task Manager',
+  author: 'Мария Рязанова',
   tech: ['React', 'TypeScript', 'Vite'],
   routes: [{ index: true, element: createElement(App) }],
 } satisfies ModuleManifest;
