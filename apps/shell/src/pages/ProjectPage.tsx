@@ -49,6 +49,9 @@ export default function ProjectPage() {
             {project.tagline}
           </Text>
           <Text tone="secondary">{project.description}</Text>
+          {project.technologyDescription && (
+            <Text tone="secondary">{project.technologyDescription}</Text>
+          )}
           <Stack direction="row" gap="sm" wrap>
             {project.tech.map((tech) => (
               <Badge key={tech}>{tech}</Badge>
